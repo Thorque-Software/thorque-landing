@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/hooks/use-language"
 import { useTheme } from "next-themes"
@@ -15,13 +14,12 @@ export function Footer() {
   useEffect(() => { setMounted(true) }, [])
 
   const navLinks = [
-    { label: t("nav.services"), href: "/#solutions" },
-    { label: t("nav.architecture"), href: "/#architecture" },
-    { label: t("nav.process"), href: "/#process" },
-    { label: t("nav.portfolio"), href: "/#portfolio" },
-    { label: t("nav.team"), href: "/#team" },
+    { label: t("home.nav.clients"), href: "/#clientes" },
+    { label: t("home.nav.solutions"), href: "/#soluciones" },
+    { label: t("home.nav.cases"), href: "/#casos" },
+    { label: t("home.nav.team"), href: "/#equipo" },
     { label: t("nav.contact"), href: "/#contact" },
-    { label: t("nav.faq"), href: "/preguntas-frecuentes" },
+    { label: t("home.nav.faq"), href: "/preguntas-frecuentes/" },
   ]
 
   return (
@@ -33,7 +31,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-12">
           {/* Brand */}
           <div className="flex flex-col gap-5 md:col-span-5">
-            <Link href="/" className="flex items-center gap-2.5 group">
+            <a href="/" aria-label="Thorque Software" className="flex items-center gap-2.5 group">
               {mounted ? (
                 <motion.img
                   whileHover={{ scale: 1.02 }}
@@ -44,14 +42,14 @@ export function Footer() {
               ) : (
                 <div className="h-10 w-32 animate-pulse bg-secondary/50 rounded-lg" />
               )}
-            </Link>
+            </a>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               {t("footer.description")}
             </p>
             <div className="flex items-center gap-3">
               <a
                 href="mailto:contacto@thorque.com.ar"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-accent-text"
                 aria-label="Email"
               >
                 <Mail className="h-4 w-4" />
@@ -60,7 +58,7 @@ export function Footer() {
                 href="https://linkedin.com/company/thorque-software"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-accent-text"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-4 w-4" />
@@ -69,7 +67,7 @@ export function Footer() {
                 href="https://www.instagram.com/thorque_software/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-accent-text"
                 aria-label="Instagram"
               >
                 <Instagram className="h-4 w-4" />
@@ -78,7 +76,7 @@ export function Footer() {
                 href="https://www.facebook.com/profile.php?id=61579726687034"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-accent-text"
                 aria-label="Facebook"
               >
                 <Facebook className="h-4 w-4" />
@@ -93,14 +91,14 @@ export function Footer() {
             </h3>
             <nav className="flex flex-col gap-2.5">
               {navLinks.map((link) => (
-                <Link
+                <a
                   key={link.href}
                   href={link.href}
                   className="group flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {link.label}
                   <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:opacity-100 group-hover:-translate-y-px group-hover:translate-x-px" />
-                </Link>
+                </a>
               ))}
             </nav>
           </div>

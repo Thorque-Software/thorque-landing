@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { Header } from '@/components/sections/header'
 import { Footer } from '@/components/sections/footer'
 import { faqItems, faqSections, faqIntro, slugify } from '@/data/faq'
@@ -9,14 +8,14 @@ const PAGE_URL = 'https://thorque.com.ar/preguntas-frecuentes'
 export const metadata: Metadata = {
   title: 'Preguntas frecuentes sobre software a medida | Thorque Software',
   description:
-    '59 preguntas frecuentes sobre desarrollo de software a medida en Argentina: costos, plazos, propiedad del código, automatización con IA e integraciones. Respondidas por Thorque Software (Rosario, Santa Fe).',
+    '59 preguntas sobre software a medida en Argentina: costos, plazos, propiedad del código, IA e integraciones. Respondidas por Thorque Software, de Rosario.',
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
     title: 'Preguntas frecuentes sobre software a medida | Thorque Software',
     description:
-      '59 preguntas frecuentes sobre desarrollo de software a medida en Argentina: costos, plazos, propiedad del código, automatización con IA e integraciones. Respondidas por Thorque Software (Rosario, Santa Fe).',
+      '59 preguntas sobre software a medida en Argentina: costos, plazos, propiedad del código, IA e integraciones. Respondidas por Thorque Software, de Rosario.',
     url: PAGE_URL,
     siteName: 'Thorque Software',
     locale: 'es_AR',
@@ -66,7 +65,7 @@ export default function PreguntasFrecuentesPage() {
         <article className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
           {/* Encabezado */}
           <header className="faq-measure">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-primary">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-accent-text">
               Thorque Software
             </p>
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -149,12 +148,12 @@ export default function PreguntasFrecuentesPage() {
               >
                 Escribinos por WhatsApp
               </a>
-              <Link
+              <a
                 href="/#contact"
                 className="inline-flex items-center justify-center rounded-xl border border-border/60 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
               >
                 Ir al formulario de contacto
-              </Link>
+              </a>
             </div>
           </section>
         </article>

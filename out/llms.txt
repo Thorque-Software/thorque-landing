@@ -19,4 +19,46 @@ Next.js, Node.js, Python, TypeScript, PostgreSQL, Redis, GraphQL, Docker, Kubern
 - Ubicación: Mendoza 1125, Rosario, Santa Fe, Argentina
 
 ## Páginas
+- [Home in English](https://thorque.com.ar/en/): custom software for companies and factories, in English.
 - [Preguntas frecuentes](https://thorque.com.ar/preguntas-frecuentes): 59 preguntas sobre desarrollo de software a medida en Argentina — costos, plazos, propiedad del código, automatización con IA, integraciones y criterios para elegir proveedor.
+- [Inicio](https://thorque.com.ar/): software a medida para empresas y fábricas de Argentina, con un diagnóstico gratis y sin compromiso.
+
+## Qué hace Thorque Software
+Thorque Software desarrolla software a medida para empresas y fábricas argentinas. Reemplaza planillas, tareas manuales y sistemas que no se comunican por un sistema hecho sobre la forma de trabajar de cada empresa.
+- Software para fábricas: paneles de máquinas en tiempo real, registro de producción desde tablets, fichas técnicas automáticas.
+- Control de producción, stock, compras y ventas en un solo sistema.
+- Integración de sistemas: ERP, Tango, Odoo, tiendas online, portales, WhatsApp y pasarelas de pago.
+- Inteligencia artificial para empresas: bots de WhatsApp que cotizan e informan precios y stock reales, y agentes conectados al CRM.
+- Automatización de procesos y digitalización de tareas que hoy se hacen a mano.
+
+## Diagnóstico gratis
+El primer paso es un diagnóstico gratis y sin compromiso: una reunión de 30 minutos para entender la operación, una visita a la planta para ver cómo se trabaja hoy y una propuesta por escrito con alcance, etapas y precio.
+- Pedirlo: https://thorque.com.ar/#contact
+- Agendar una reunión: https://calendly.com/thorque/30min
+- Email: contacto@thorque.com.ar
+
+## Clientes
+Vandalia, Brafh, Industrias Facciano, UTN (Facultad Regional Rosario), Posgrados UNR, Arroyo Fitness, Credimundo, RBA Residents, Agribusiness, Grid, HopesLab, Ocularis, Gaje, DisDen, Axeros Group, Libros Silvestres y Gabbee.
+
+## Casos
+- [Vandalia](https://thorque.com.ar/portfolio/vandalia/): fidelización de clientes por WhatsApp.
+- [Brafh](https://thorque.com.ar/portfolio/brafh/): fichas técnicas 3D automáticas.
+- [Industrias Facciano](https://thorque.com.ar/portfolio/industrias-facciano/): panel de máquinas en tiempo real.
+- [UTN](https://thorque.com.ar/portfolio/utn/): CRM y asistente con IA.
+- [Posgrados UNR](https://thorque.com.ar/portfolio/posgrados-unr/): sistema de gestión académica.
+- [Arroyo Fitness](https://thorque.com.ar/portfolio/arroyo-fitness/): stock, ecommerce y CRM.
+- [Credimundo](https://thorque.com.ar/portfolio/credimundo/): CRM y bot de WhatsApp.
+- [RBA Residents](https://thorque.com.ar/portfolio/rba-residents/): gestión de leads inmobiliarios.
+- [Agribusiness](https://thorque.com.ar/portfolio/agribusiness/): app de gestión en campo.
+- [Grid](https://thorque.com.ar/portfolio/grid/): app social por cercanía.
+- [HopesLab](https://thorque.com.ar/portfolio/hopeslab/): app para deportistas.
+- [Ocularis](https://thorque.com.ar/portfolio/ocularis/): recordatorios de turnos.
+
+## Producto propio
+- [Wade](https://wade.thorque.com.ar): plataforma para compras y administración que lee facturas de compra con IA, valida los datos fiscales y las compara contra la orden de compra. Caso: https://thorque.com.ar/portfolio/wade/
+
+## Empresas asociadas
+Streambe, AyJ Sistemas, Clase X, Gabbee y UTN (Facultad Regional Rosario).
+
+## Equipo
+Agustín Luzzini, Mauro Ferrari, Pedro Garrido, Nazareno Necchi y Lautaro Teta Musa, ingenieros en sistemas de Rosario.

@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Link from "next/link"
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion"
 import { useTheme } from "next-themes"
 import { useLanguage } from "@/hooks/use-language"
@@ -21,11 +20,10 @@ export function Header() {
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 20))
 
   const navLinks = [
-    { label: t("nav.services"), href: "/#solutions" },
-    { label: t("nav.architecture"), href: "/#architecture" },
-    { label: t("nav.process"), href: "/#process" },
-    { label: t("nav.portfolio"), href: "/#portfolio" },
-    { label: t("nav.team"), href: "/#team" },
+    { label: t("home.nav.clients"), href: "/#clientes" },
+    { label: t("home.nav.solutions"), href: "/#soluciones" },
+    { label: t("home.nav.cases"), href: "/#casos" },
+    { label: t("home.nav.team"), href: "/#equipo" },
     { label: t("nav.contact"), href: "/#contact" },
   ]
 
@@ -44,7 +42,7 @@ export function Header() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
+        <a href="/" aria-label="Thorque Software" className="flex items-center gap-2.5 group">
           {mounted ? (
             <motion.img
               whileHover={{ scale: 1.02 }}
@@ -56,12 +54,12 @@ export function Header() {
           ) : (
             <div className="h-11 w-40 animate-pulse bg-secondary/50 rounded-lg" />
           )}
-        </Link>
+        </a>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.href}
               href={link.href}
               className="relative px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground group"
@@ -72,7 +70,7 @@ export function Header() {
                 whileHover={{ backgroundColor: "var(--secondary)" }}
                 transition={{ duration: 0.2 }}
               />
-            </Link>
+            </a>
           ))}
         </nav>
 
@@ -83,7 +81,7 @@ export function Header() {
             href="/#contact"
             className="mr-2 hidden items-center gap-2 rounded-xl bg-primary px-5 py-2 text-xs font-bold text-primary-foreground transition-all hover:shadow-lg hover:shadow-primary/20 md:inline-flex"
           >
-            {t("hero.cta_primary")}
+            {t("home.cta")}
           </a>
 
           <button
@@ -132,13 +130,13 @@ export function Header() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Link
+                  <a
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
                     className="block rounded-xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </motion.div>
               ))}
               <a
@@ -146,7 +144,7 @@ export function Header() {
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 rounded-xl bg-primary px-4 py-3 text-center text-sm font-bold text-primary-foreground"
               >
-                {t("hero.cta_primary")}
+                {t("home.cta")}
               </a>
             </nav>
           </motion.div>

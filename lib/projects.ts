@@ -7,6 +7,8 @@ export type Project = {
   ownProduct?: boolean
   /** for pure-white wordmarks, which would vanish on the light logo panel */
   invertLogo?: boolean
+  /** white logos that need a dark plate behind them */
+  logoOnDark?: boolean
   /** screenshots for the detail page. `caption` takes a message key, or plain text if it isn't one. */
   gallery?: { src: string; caption?: string }[]
   /** public site, when the project has one */
@@ -18,6 +20,46 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "vandalia",
+    url: "https://vandalia.com.ar",
+    name: "Vandalia",
+    logo: "/empresas/logos/vandalia.webp",
+    services: ["fidelizacion", "ai_agent", "integration"],
+  },
+  {
+    slug: "brafh",
+    url: "https://brafh.com.ar",
+    name: "Brafh",
+    logo: "/empresas/logos/brafh.webp",
+    services: ["fichas_3d", "integration"],
+    gallery: [
+      { src: "/empresas/brafh/configurador-3d.webp", caption: "portfolio.services.fichas_3d" },
+      { src: "/empresas/brafh/pedidos.webp" },
+    ],
+  },
+  {
+    slug: "industrias-facciano",
+    name: "Industrias Facciano",
+    logo: "/empresas/logos/facciano.webp",
+    services: ["panel_maquinas", "ai_agent"],
+    gallery: [{ src: "/empresas/facciano/planta-3d.webp", caption: "portfolio.services.panel_maquinas" }],
+  },
+  {
+    slug: "utn",
+    url: "https://www.frro.utn.edu.ar",
+    name: "UTN",
+    logo: "/empresas/logos/utn.webp",
+    services: ["crm", "ai_agent"],
+  },
+  {
+    slug: "posgrados-unr",
+    url: "https://unr.edu.ar/posgrado/",
+    name: "Posgrados UNR",
+    logo: "/empresas/logos/unr.webp",
+    services: ["academico", "management_system"],
+    logoOnDark: true,
+  },
   {
     slug: "arroyo-fitness",
     name: "Arroyo Fitness",

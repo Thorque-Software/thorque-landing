@@ -163,7 +163,11 @@
       "internal_app": "Internal management app",
       "field_staff": "Field staff",
       "management_system": "Management system",
-      "integration": "Integration"
+      "integration": "Integration",
+      "fidelizacion": "Loyalty",
+      "fichas_3d": "3D spec sheets",
+      "panel_maquinas": "Machine dashboard",
+      "academico": "Academic management"
     },
     "challenge": "The challenge",
     "solution": "The solution",
@@ -213,6 +217,31 @@
         "solution": "We built a social platform aimed at connecting nearby people in real time. Through geolocation, users discover profiles in their area, send connection requests and chat instantly, one-to-one or in groups. It adds a social feed with posts, comments and reactions, profiles with following and notifications, and an admin panel to moderate users, posts and comments. And it doesn't only connect people: it also brings users closer to the businesses around them.",
         "result": "A local community that's alive and orderly: people find each other and the shops in their area, talk in real time and take part in a social feed, all with moderation in place.",
         "tagline": "A social platform that uses geolocation to connect people and local businesses in the same area, with real-time chat, a feed and moderation."
+      },
+      "vandalia": {
+        "tagline": "Loyalty and repeat purchases over WhatsApp for a sportswear brand, built on the sales data in its ERP.",
+        "challenge": "Counter sales stayed in the ERP without a usable customer base. Repeat purchases were not measured and WhatsApp support depended on each store's phone.",
+        "solution": "We built a loyalty system that syncs sales, customers, products and stock from the Yavu ERP. It segments each customer by category, size and repurchase cycle, shows indicators per store and answers frequent questions with a WhatsApp bot that uses real stock and hands over to the store. Promotions go out based on each customer's history, with a sending calendar and frequency control."
+      },
+      "brafh": {
+        "tagline": "Spec sheets with a 3D model generated from the quote, for a maker of commercial kitchen equipment.",
+        "challenge": "For every quote, the engineering office modelled the product in SolidWorks only to produce the sales sheet. That used design hours on models that were never built and made sales depend on design.",
+        "solution": "We built a web application integrated with Odoo in both directions. Each product has a parametric 3D model assembled from the quote's measurements and options, adjusted in a 3D viewer in the browser, which generates the PDF spec sheet with its views and dimensions, with a history per quote."
+      },
+      "industrias-facciano": {
+        "tagline": "Real-time machine dashboard and AI WhatsApp bots for a factory of bags and film rolls.",
+        "challenge": "Plant monitoring was obsolete: it lost data and showed neither speed nor output per shift. Reports were entered by hand and the real status of each machine was unknown.",
+        "solution": "We built a collector that reads the machines' PLCs continuously, with a buffer for internet outages, and a web dashboard showing the status, speed and shift output of each machine. It adds history, alarms, automatic shifts and Excel and PDF reports. Two AI WhatsApp bots answer enquiries and take orders."
+      },
+      "utn": {
+        "tagline": "Unified support desk and AI assistant for the University Extension Office of UTN Rosario.",
+        "challenge": "Enquiries about some 90 training programmes arrived over WhatsApp, Messenger and Instagram. Each channel was handled separately, with no shared history or control of what went unanswered.",
+        "solution": "We set up a support desk that gathers the three channels in one inbox, with history per person, assignment and quick replies. An AI assistant reads the official site once a day, builds the course catalogue with dates, format and fees, answers quoting the official page and hands over to a person with the full history."
+      },
+      "posgrados-unr": {
+        "tagline": "Academic management system for the Graduate and Continuing Education School of Engineering at UNR.",
+        "challenge": "The Graduate School needed to replace its previous academic management system to organise enrolment and track each student's progress.",
+        "solution": "We built a web platform to manage degrees, subjects, courses and cohorts, with each student's status from first interest to graduation. It includes bulk and segmented email, roles and permissions, auditing, student self-service and the migration of data from the previous system."
       }
     },
     "visit_site": "Visit site",
@@ -271,5 +300,288 @@
     "operational": "Systems operational",
     "testimonial": "Thorque transformed our entire digital operation. Response time dropped from 48h to under 2h.",
     "testimonial_author": "CTO, Fintech LATAM"
+  },
+  "home": {
+    "skip": "Skip to content",
+    "nav": {
+      "clients": "Clients",
+      "solutions": "Solutions",
+      "cases": "Cases",
+      "wade": "Wade",
+      "team": "Team",
+      "faq": "Questions",
+      "menu": "Menu",
+      "main": "Main",
+      "lang": "ES",
+      "lang_label": "Switch to Spanish",
+      "home": "Thorque Software, home",
+      "cases_all": "Cases"
+    },
+    "cta": "Get your free assessment",
+    "cta_secondary": "Book a meeting",
+    "hero": {
+      "title": "We bring order to your operations with custom-built technology",
+      "title_a": "We bring order to your operations with",
+      "title_b": "custom-built technology",
+      "lead": "We replace spreadsheets, manual tasks and systems that do not talk to each other with one system built for your company.",
+      "poster_alt": "Scale model of a factory with three areas, machines with status lights and operators logging their work on tablets",
+      "demo": "Demo with simulated data"
+    },
+    "scene": {
+      "sectors": {
+        "production": "Production",
+        "cutting": "Cutting",
+        "warehouse": "Warehouse"
+      },
+      "status": {
+        "running": "Running",
+        "setup": "Setup",
+        "stopped": "Stopped",
+        "idle": "No operator"
+      },
+      "machines": [
+        "Extruder 1",
+        "Extruder 2",
+        "Press 1",
+        "Press 2",
+        "Cutter 1",
+        "Cutter 2",
+        "Conveyor 1",
+        "Sealer 1",
+        "Packing 1"
+      ],
+      "operators": [
+        "Juan",
+        "Marta",
+        "Luis",
+        "Carla",
+        "Diego",
+        "Sofía",
+        "Pablo",
+        "Ana"
+      ],
+      "order": "Order",
+      "stopReason": "Stopped: out of material",
+      "shiftCounter": "Shift output",
+      "pieces": "pieces",
+      "machinesRunning": "{n} of {total} machines running",
+      "pause": "Pause the demo",
+      "play": "Resume the demo"
+    },
+    "clients": {
+      "title": "Companies that put their operations in order with Thorque.",
+      "title_muted": "Factories, retailers, universities and firms.",
+      "logo_alt": "{name} logo",
+      "case_label": "See the {name} case",
+      "all_cases": "See the cases in detail",
+      "types": {
+        "vandalia": "Customer loyalty over WhatsApp",
+        "brafh": "Automatic 3D spec sheets",
+        "facciano": "Real-time machine dashboard",
+        "utn": "CRM and AI assistant",
+        "unr": "Academic management system",
+        "arroyo": "Stock, ecommerce and CRM",
+        "credimundo": "CRM and WhatsApp bot",
+        "rba": "Real estate lead management",
+        "agribusiness": "Field management app",
+        "grid": "Nearby social app",
+        "hopeslab": "App for athletes",
+        "ocularis": "Appointment reminders",
+        "gaje": "Event app and ticketing",
+        "disden": "AI bot and automatic product cards",
+        "axeros": "Construction management system",
+        "silvestres": "Online store",
+        "gabbee": "Management system",
+        "wade": "Purchase invoice control"
+      }
+    },
+    "solutions": {
+      "title": "Custom software, integrations and artificial intelligence.",
+      "title_muted": "Every system starts from how your company works.",
+      "items": [
+        {
+          "title": "A management system instead of spreadsheets",
+          "text": "Stock, orders and production in one place, with up-to-date data for the whole team.",
+          "alt": "Arroyo Fitness stock system screen with the product list"
+        },
+        {
+          "title": "Integration with the systems you already use",
+          "text": "We integrate your ERP, Tango, Odoo, online store and portals, so each record is entered once.",
+          "alt": "RBA Residents system screen with leads gathered from several portals"
+        },
+        {
+          "title": "WhatsApp bots with artificial intelligence for companies",
+          "text": "WhatsApp bots that quote, report real prices and stock, and hand over to a person.",
+          "alt": "Credimundo conversation inbox with the WhatsApp bot replying"
+        },
+        {
+          "title": "Tablets and panels for the plant floor",
+          "text": "Tablets and dashboards so each operator logs their work and you see the status of every machine.",
+          "alt": "A plant with machines and a tablet showing each one's production status, its operator and the day's output"
+        }
+      ]
+    },
+    "statement": {
+      "title": "Your operations, without loose spreadsheets",
+      "text": "One system for production, stock, purchasing and sales, built on the way your team already works."
+    },
+    "cases": {
+      "title": "Custom software cases in production.",
+      "title_muted": "Systems our clients use every day.",
+      "more": "More cases",
+      "items": [
+        {
+          "slug": "brafh",
+          "title": "Brafh builds its 3D spec sheets from the quote",
+          "text": "Each product is configured with its measurements in a 3D viewer and the spec sheet is generated automatically, integrated with Odoo.",
+          "link": "See the Brafh case",
+          "alt": "3D configurator for a work table in Brafh's system"
+        },
+        {
+          "slug": "industrias-facciano",
+          "title": "Industrias Facciano sees its plant in real time",
+          "text": "A dashboard reads every machine's PLC and shows status, speed and shift output on the plant floor map.",
+          "link": "See the Industrias Facciano case",
+          "alt": "3D plant panel showing the status of Industrias Facciano's machines"
+        },
+        {
+          "slug": "arroyo-fitness",
+          "title": "Arroyo Fitness joined stock, store and payments",
+          "text": "A stock system connected to a new online store, with automated payments and a CRM with an AI agent.",
+          "link": "See the Arroyo Fitness case",
+          "alt": "Arroyo Fitness online store"
+        },
+        {
+          "slug": "ocularis",
+          "title": "Ocularis automated its appointment reminders",
+          "text": "The clinic uploads the Excel file from its ERP and the system notifies each patient and logs confirmations.",
+          "link": "See the Ocularis case",
+          "alt": "Ocularis appointment reminder panel"
+        },
+        {
+          "slug": "hopeslab",
+          "title": "HopesLab gathers the sports community",
+          "text": "An app where athletes, clubs and coaches find each other and post opportunities.",
+          "link": "See the HopesLab case",
+          "alt": "HopesLab app screen"
+        }
+      ]
+    },
+    "wade": {
+      "title": "Wade, the software that checks your purchase invoices.",
+      "text": "Wade is our platform for a plant's purchasing and administration teams. It reads each invoice with AI, validates the tax data and compares it against the purchase order before you pay.",
+      "facts": [
+        "Invoice entry with no typing",
+        "Automatic tax validation",
+        "Matching against the purchase order"
+      ],
+      "button": "Try Wade",
+      "alt": "Wade screen with a purchase invoice and the data it read: type, number, CAE, issuer and line items"
+    },
+    "team": {
+      "title": "The Thorque team.",
+      "title_muted": "Five systems engineers from Rosario.",
+      "intro": "The same people who map your operations design, build and maintain the system.",
+      "role": "Systems Engineer",
+      "photo_alt": "Portrait of {name}",
+      "partners_title": "Partner companies",
+      "partners_text": "Companies we build projects with.",
+      "partner_label": "Visit the {name} website",
+      "meet_title": "Talk to the people who will build your system",
+      "meet_cta": "Book a meeting",
+      "meet_note": "30 minutes, no cost"
+    },
+    "faq": {
+      "title": "Frequently asked questions about custom software",
+      "text": "The six questions we get most often before a project starts.",
+      "link": "Read the 59 frequently asked questions",
+      "items": [
+        {
+          "q": "What does the free assessment include?",
+          "a": "Thorque Software's assessment includes a meeting to understand your operations, a visit to your plant to see how work is done today and a written proposal with scope, stages and price. It is free and does not commit you to anything."
+        },
+        {
+          "q": "Do you come to see the plant?",
+          "a": "Yes. To map the process, the Thorque Software team visits the plant or office, wherever it is in Argentina. Seeing how work is really done is what makes it possible to propose a system the team will actually use."
+        },
+        {
+          "q": "How much does custom software cost?",
+          "a": "It depends on how many processes it covers, which systems it integrates with and how many people use it. Thorque Software has no list prices: after the assessment it quotes by stages, each with a fixed price and milestone payments."
+        },
+        {
+          "q": "How long until it is up and running?",
+          "a": "The first module is usually live in production within 3 to 6 weeks. The rest of the system is added in stages, with weekly demos, so your team starts using it before the whole project is finished."
+        },
+        {
+          "q": "Do I have to stop using the systems I already have?",
+          "a": "Not necessarily. Thorque Software integrates Tango, Odoo, ARCA electronic invoicing, WhatsApp and spreadsheets through APIs, and builds custom only what is missing. Replacing a system is proposed when it holds the operation back."
+        },
+        {
+          "q": "Who owns the system and what happens after delivery?",
+          "a": "The code and the data belong to the client, in their own repository and infrastructure account. Thorque Software fixes defects in what it delivered at no cost, under warranty, and offers an optional monthly plan for support and improvements."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Get your free, no-obligation assessment",
+      "text": "Tell us how your company works today. This is what you get, at no cost:",
+      "steps": [
+        "A 30-minute meeting to understand your operations",
+        "A visit to your plant to see how work is done today",
+        "A concrete proposal, with scope, stages and price"
+      ],
+      "whatsapp": "Message us on WhatsApp",
+      "calendly": "Book a meeting",
+      "email": "Send an email",
+      "faq": "Read the frequently asked questions",
+      "name": "Full name",
+      "email_label": "Work email",
+      "message": "Tell us about your operations",
+      "name_error": "Write your first and last name.",
+      "email_error": "Write an email address with an @, like name@company.com.",
+      "message_error": "Tell us in a line or two what you want to put in order.",
+      "sent": "Your assessment request is in. We reply within 24 business hours.",
+      "failed": "We could not send the request. Try again or message us on WhatsApp.",
+      "reply": "We reply within 24 business hours.",
+      "office": "Mendoza 1125, Rosario, Argentina",
+      "office_label": "See the Thorque office at Mendoza 1125, Rosario, on the map",
+      "map_title": "Map of the Thorque office at Mendoza 1125, Rosario"
+    },
+    "close": {
+      "title": "A free assessment for companies and factories",
+      "text": "A meeting to understand your operations and a concrete proposal, at no cost."
+    },
+    "footer": {
+      "lede": "Custom software for companies and factories.",
+      "company": "Company",
+      "solutions": "Solutions",
+      "help": "Help",
+      "legal": "Legal",
+      "faq": "Frequently asked questions",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "location": "Mendoza 1125, Rosario, Santa Fe, Argentina",
+      "rights": "Thorque Software",
+      "trademarks": "Names and logos are trademarks of their owners.",
+      "linkedin": "Thorque on LinkedIn",
+      "instagram": "Thorque on Instagram",
+      "facebook": "Thorque on Facebook"
+    },
+    "alliances": {
+      "eyebrow": "Alliances",
+      "title": "Backed by the UTN Rosario quality seal.",
+      "text": "We work alongside the Rosario Regional Faculty of the National Technological University (UTN), the public university that trains Argentina's engineers. That alliance backs how we think, design and test every system we deliver.",
+      "link": "Discover UTN Rosario",
+      "photo_alt": "The Thorque team at UTN Rosario Regional Faculty"
+    },
+    "allies": {
+      "title": "Allied companies.",
+      "title_muted": "The best in each field, on the same side.",
+      "text": "Every project is staffed with the team that solves it best. Streambe, a leader in AI agents, and the companies we build with."
+    },
+    "operation": {
+      "cta": "Tell us how you work today"
+    }
   }
 }

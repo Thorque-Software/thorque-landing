@@ -1,108 +1,98 @@
-"use client"
+import type { Metadata } from 'next'
+import es from '@/messages/es.json'
+import { HomePage } from '@/components/home/home-page'
+import { KitStyles } from '@/components/home/kit'
+import { LanguageProvider } from '@/components/language-provider'
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Header } from "@/components/sections/header"
-import { Hero } from "@/components/sections/hero"
-import { Problems } from "@/components/sections/problems"
-import { Solutions } from "@/components/sections/solutions"
-import { Architecture } from "@/components/sections/architecture"
-import { Process } from "@/components/sections/process"
-import { Portfolio } from "@/components/sections/portfolio"
-import { Team } from "@/components/sections/team"
-import { Differentiator } from "@/components/sections/differentiator"
-import { Contact } from "@/components/sections/contact"
-import { Footer } from "@/components/sections/footer"
-
-function Loader() {
-  return (
-    <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-background"
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <motion.div className="flex flex-col items-center gap-6">
-        {/* Animated logo */}
-        <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ duration: 0.8, type: "spring", stiffness: 200 }}
-          className="relative flex h-20 w-20 items-center justify-center"
-        >
-          <img src="/thorque.svg" alt="Thorque" className="h-full w-full" />
-          <motion.div
-            className="absolute inset-0 rounded-2xl border-2 border-[#FBAF3A]/40"
-            animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-          />
-        </motion.div>
-
-        {/* Loading bar */}
-        <div className="h-[2px] w-32 overflow-hidden rounded-full bg-border">
-          <motion.div
-            className="h-full bg-gradient-to-r from-[#FBAF3A] to-[#F8770B]"
-            initial={{ x: "-100%" }}
-            animate={{ x: "100%" }}
-            transition={{ repeat: Infinity, duration: 1, ease: "easeInOut" }}
-          />
-        </div>
-      </motion.div>
-    </motion.div>
-  )
+// the canonical belongs to this page only: the case pages and the FAQ must not inherit it
+export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://thorque.com.ar/',
+    languages: { 'es-AR': 'https://thorque.com.ar/', en: 'https://thorque.com.ar/en/', 'x-default': 'https://thorque.com.ar/' },
+  },
 }
 
-export default function HomePage() {
-  const [loading, setLoading] = useState(true)
+const ORG = { '@id': 'https://thorque.com.ar/#organization' }
 
-  useEffect(() => {
-    const MIN_MS = 400 // let the logo animation land instead of flashing
-    const MAX_MS = 1500 // never hold the page hostage to a slow asset
-    const start = performance.now()
-    let settle: ReturnType<typeof setTimeout>
+// The home page as a node of the site's graph. schema.org has no "partner" property for an
+// Organization, so the partner companies are declared as what the page mentions.
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': 'https://thorque.com.ar/#webpage',
+  url: 'https://thorque.com.ar/',
+  name: 'Software a medida para empresas y fábricas | Thorque',
+  inLanguage: 'es-AR',
+  about: ORG,
+  publisher: ORG,
+  mentions: [
+    { '@type': 'Organization', name: 'Streambe', url: 'https://streambe.com', description: 'Empresa asociada de Thorque Software' },
+    { '@type': 'Organization', name: 'AyJ Sistemas', url: 'https://ayjsistemas.com', description: 'Empresa asociada de Thorque Software' },
+    { '@type': 'Organization', name: 'Clase X', description: 'Empresa asociada de Thorque Software' },
+    { '@type': 'Organization', name: 'Gabbee', description: 'Empresa asociada de Thorque Software' },
+    {
+      '@type': 'CollegeOrUniversity',
+      name: 'Universidad Tecnológica Nacional, Facultad Regional Rosario',
+      url: 'https://www.frro.utn.edu.ar',
+      description: 'Institución asociada de Thorque Software',
+    },
+  ],
+}
 
-    const finish = () => {
-      settle = setTimeout(
-        () => setLoading(false),
-        Math.max(0, MIN_MS - (performance.now() - start))
-      )
-    }
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': 'https://thorque.com.ar/#servicio-software-a-medida',
+  name: 'Desarrollo de software a medida para empresas y fábricas',
+  serviceType: 'Desarrollo de software a medida',
+  description:
+    'Sistemas a medida para empresas y fábricas: control de producción, stock y compras, integración con ERP, tiendas online y portales, y agentes con inteligencia artificial.',
+  provider: ORG,
+  areaServed: { '@type': 'Country', name: 'Argentina' },
+  audience: { '@type': 'BusinessAudience', audienceType: 'Dueños y gerentes de pymes industriales y fábricas' },
+  offers: {
+    '@type': 'Offer',
+    name: 'Diagnóstico gratis y sin compromiso',
+    description:
+      'Una reunión de 30 minutos para entender la operación, una visita a la planta para ver cómo se trabaja hoy y una propuesta por escrito con alcance, etapas y precio.',
+    price: '0',
+    priceCurrency: 'ARS',
+    url: 'https://thorque.com.ar/#contact',
+    availability: 'https://schema.org/InStock',
+  },
+}
 
-    if (document.readyState === "complete") finish()
-    else window.addEventListener("load", finish, { once: true })
+// Same words as the four answers shown on the page (messages/es.json, the language served).
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://thorque.com.ar/#faq',
+  inLanguage: 'es-AR',
+  about: ORG,
+  mainEntity: es.home.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+}
 
-    const cap = setTimeout(() => setLoading(false), MAX_MS)
-    return () => {
-      window.removeEventListener("load", finish)
-      clearTimeout(settle)
-      clearTimeout(cap)
-    }
-  }, [])
-
+export default function Page() {
   return (
     <>
-      <AnimatePresence mode="wait">
-        {loading && <Loader key="loader" />}
-      </AnimatePresence>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: loading ? 0 : 1 }}
-        transition={{ duration: 0.4 }}
-      >
-        <Header />
-        <main>
-          <Hero />
-          <Problems />
-          <Solutions />
-          <Architecture />
-          <Process />
-          <Portfolio />
-          <Team />
-          <Differentiator />
-          <Contact />
-        </main>
-        <Footer />
-      </motion.div>
+      <KitStyles />
+      {/* the hero's entrance and the moments' guard, set before the first paint (the kit's head lines) */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "try{if(localStorage.getItem('thorque-locale')==='en')location.replace('/en/')}catch(e){}document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)",
+        }}
+      />
+      {[webPageSchema, serviceSchema, faqSchema].map((schema) => (
+        <script key={schema['@id']} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
+      <LanguageProvider fixed="es">
+        <HomePage />
+      </LanguageProvider>
     </>
   )
 }

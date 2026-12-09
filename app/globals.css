@@ -1,92 +1,137 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@source not '../components/ui';
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0.015 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0.015 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0.015 260);
-  --primary: oklch(0.75 0.16 65);
-  --primary-foreground: oklch(0.12 0.02 260);
-  --secondary: oklch(0.96 0.005 90);
-  --secondary-foreground: oklch(0.2 0.015 260);
-  --muted: oklch(0.955 0.005 90);
-  --muted-foreground: oklch(0.45 0.01 260);
-  --accent: oklch(0.72 0.17 50);
-  --accent-foreground: oklch(0.12 0.02 260);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.9 0.01 90);
-  --input: oklch(0.9 0.01 90);
-  --ring: oklch(0.75 0.16 65);
-  --chart-1: oklch(0.75 0.16 65);
-  --chart-2: oklch(0.72 0.17 50);
-  --chart-3: oklch(0.6 0.15 40);
-  --chart-4: oklch(0.55 0.12 260);
-  --chart-5: oklch(0.65 0.1 50);
-  --radius: 0.75rem;
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.145 0.015 260);
-  --sidebar-primary: oklch(0.75 0.16 65);
-  --sidebar-primary-foreground: oklch(0.15 0.02 260);
-  --sidebar-accent: oklch(0.96 0.005 90);
-  --sidebar-accent-foreground: oklch(0.2 0.015 260);
-  --sidebar-border: oklch(0.9 0.01 90);
-  --sidebar-ring: oklch(0.75 0.16 65);
+/* ============================================================
+   THORQUE TOKENS — three layers. Components never use raw hex:
+   primitive (the brand manual's values) → semantic (purpose,
+   switches with the theme) → component (one part of the UI).
+   The home page maps the same primitives onto the Taste kit's
+   --p-* palette in public/assets/home.css.
+   ============================================================ */
 
-  --hero-overlay-1: rgba(255, 255, 255, 0.92);
-  --hero-overlay-2: rgba(255, 255, 255, 0.85);
-  --hero-overlay-3: rgba(255, 255, 255, 0.9);
-  --hero-overlay-4: rgba(255, 255, 255, 0.98);
+/* 1 · PRIMITIVE: the manual's palette (#131325, #FBAF3A, #F8770B, white)
+   and the neutrals derived from it. Nothing outside this block is a hex. */
+:root {
+  --thq-white: #ffffff;
+  --thq-ink-950: #0c0c1a;
+  --thq-ink-900: #131325;   /* brand dark */
+  --thq-ink-800: #202032;
+  --thq-ink-700: #2d2d42;
+  --thq-amber-500: #fbaf3a; /* brand amber */
+  --thq-orange-500: #f8770b;/* brand orange */
+  --thq-orange-700: #a34f08;/* orange mixed with ink: the accent as text on white, 5.4:1 */
+  --thq-paper-50: #f6f5f2;
+  --thq-paper-100: #ebe7e2;
+  --thq-paper-200: #e4e0da;
+  --thq-paper-300: #dad5ce;
+  --thq-slate-500: #6a6b78; /* grey text on white, 5.3:1 */
+  --thq-slate-300: #9b9ca5; /* grey text on ink, 6.9:1 */
+  --thq-red-600: #d92d20;
+  --thq-red-400: #f97066;
+  /* service families on the case pages */
+  --thq-sky-400: #3bbeef;
+  --thq-lime-500: #88bf36;
+  --thq-violet-400: #a78bfa;
+
+  --thq-gradient: linear-gradient(135deg, var(--thq-amber-500) 0%, var(--thq-orange-500) 100%);
+  --thq-font-display: "Code Next", var(--font-outfit), "Outfit", system-ui, sans-serif;
+  --thq-font-text: var(--font-roboto), "Roboto", system-ui, sans-serif;
 }
 
-.dark {
-  --background: oklch(0.1 0.015 270);
-  --foreground: oklch(0.95 0.005 90);
-  --card: oklch(0.13 0.012 270);
-  --card-foreground: oklch(0.95 0.005 90);
-  --popover: oklch(0.13 0.012 270);
-  --popover-foreground: oklch(0.95 0.005 90);
-  --primary: oklch(0.78 0.16 65);
-  --primary-foreground: oklch(0.1 0.015 270);
-  --secondary: oklch(0.17 0.012 270);
-  --secondary-foreground: oklch(0.95 0.005 90);
-  --muted: oklch(0.17 0.012 270);
-  --muted-foreground: oklch(0.55 0.01 90);
-  --accent: oklch(0.72 0.17 50);
-  --accent-foreground: oklch(0.1 0.015 270);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.2 0.012 270);
-  --input: oklch(0.2 0.012 270);
-  --ring: oklch(0.78 0.16 65);
-  --chart-1: oklch(0.78 0.16 65);
-  --chart-2: oklch(0.72 0.17 50);
-  --chart-3: oklch(0.6 0.15 40);
-  --chart-4: oklch(0.55 0.12 260);
-  --chart-5: oklch(0.65 0.1 50);
-  --sidebar: oklch(0.12 0.015 270);
-  --sidebar-foreground: oklch(0.95 0.005 90);
-  --sidebar-primary: oklch(0.78 0.16 65);
-  --sidebar-primary-foreground: oklch(0.1 0.015 270);
-  --sidebar-accent: oklch(0.17 0.012 270);
-  --sidebar-accent-foreground: oklch(0.95 0.005 90);
-  --sidebar-border: oklch(0.2 0.012 270);
-  --sidebar-ring: oklch(0.78 0.16 65);
+/* 2 · SEMANTIC, light (the manual's main look: white ground, dark text, orange accent).
+   Text pairs meet WCAG AA: foreground 17.6:1, muted 5.3:1, accent text 5.4:1,
+   ink on the amber and orange fills 9.6:1 and 6.4:1. */
+:root {
+  --background: var(--thq-white);
+  --foreground: var(--thq-ink-900);
+  --card: var(--thq-white);
+  --card-foreground: var(--thq-ink-900);
+  --popover: var(--thq-white);
+  --popover-foreground: var(--thq-ink-900);
+  --primary: var(--thq-amber-500);
+  --primary-foreground: var(--thq-ink-900);
+  --secondary: var(--thq-paper-50);
+  --secondary-foreground: var(--thq-ink-900);
+  --muted: var(--thq-paper-50);
+  --muted-foreground: var(--thq-slate-500);
+  --accent: var(--thq-orange-500);
+  --accent-foreground: var(--thq-ink-900);
+  --accent-text: var(--thq-orange-700);
+  --destructive: var(--thq-red-600);
+  --destructive-foreground: var(--thq-white);
+  --border: var(--thq-paper-200);
+  --input: var(--thq-paper-200);
+  --ring: var(--thq-orange-500);
+  --chart-1: var(--thq-amber-500);
+  --chart-2: var(--thq-orange-500);
+  --chart-3: var(--thq-sky-400);
+  --chart-4: var(--thq-lime-500);
+  --chart-5: var(--thq-violet-400);
+  --radius: 0.75rem;
+  --sidebar: var(--thq-white);
+  --sidebar-foreground: var(--thq-ink-900);
+  --sidebar-primary: var(--thq-amber-500);
+  --sidebar-primary-foreground: var(--thq-ink-900);
+  --sidebar-accent: var(--thq-paper-50);
+  --sidebar-accent-foreground: var(--thq-ink-900);
+  --sidebar-border: var(--thq-paper-200);
+  --sidebar-ring: var(--thq-orange-500);
 
-  --hero-overlay-1: rgba(0, 0, 0, 0.6);
-  --hero-overlay-2: rgba(0, 0, 0, 0.3);
-  --hero-overlay-3: rgba(0, 0, 0, 0.5);
-  --hero-overlay-4: rgba(0, 0, 0, 0.8);
+  /* 3 · COMPONENT */
+  --logo-plate-from: var(--thq-paper-50);   /* the light plate behind a client's logo, in both themes */
+  --logo-plate-via: var(--thq-paper-100);
+  --logo-plate-to: var(--thq-paper-200);
+  --logo-plate-deep: var(--thq-paper-300);
+  --chip-bg: color-mix(in oklab, var(--thq-ink-900) 85%, transparent);
+  --chip-fg: var(--thq-white);
+  --service-system: var(--thq-sky-400);
+  --service-product: var(--thq-lime-500);
+  --service-ai: var(--thq-violet-400);
+  --service-link: var(--thq-amber-500);
+  --cta-bg: var(--primary);
+  --cta-fg: var(--primary-foreground);
+  --cta-gradient: var(--thq-gradient);
+}
+
+/* 2 · SEMANTIC, dark: foreground 17.6:1, muted 6.9:1, amber text 9.6:1 on the ink ground. */
+.dark {
+  --background: var(--thq-ink-900);
+  --foreground: var(--thq-white);
+  --card: var(--thq-ink-800);
+  --card-foreground: var(--thq-white);
+  --popover: var(--thq-ink-800);
+  --popover-foreground: var(--thq-white);
+  --primary: var(--thq-amber-500);
+  --primary-foreground: var(--thq-ink-900);
+  --secondary: var(--thq-ink-800);
+  --secondary-foreground: var(--thq-white);
+  --muted: var(--thq-ink-800);
+  --muted-foreground: var(--thq-slate-300);
+  --accent: var(--thq-orange-500);
+  --accent-foreground: var(--thq-ink-900);
+  --accent-text: var(--thq-amber-500);
+  --destructive: var(--thq-red-400);
+  --destructive-foreground: var(--thq-ink-900);
+  --border: var(--thq-ink-700);
+  --input: var(--thq-ink-700);
+  --ring: var(--thq-amber-500);
+  --sidebar: var(--thq-ink-950);
+  --sidebar-foreground: var(--thq-white);
+  --sidebar-primary: var(--thq-amber-500);
+  --sidebar-primary-foreground: var(--thq-ink-900);
+  --sidebar-accent: var(--thq-ink-800);
+  --sidebar-accent-foreground: var(--thq-white);
+  --sidebar-border: var(--thq-ink-700);
+  --sidebar-ring: var(--thq-amber-500);
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Geist', sans-serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--thq-font-text);
+  --font-display: var(--thq-font-display);
+  --font-mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -101,6 +146,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -111,6 +157,12 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-logo-plate-from: var(--logo-plate-from);
+  --color-logo-plate-via: var(--logo-plate-via);
+  --color-logo-plate-to: var(--logo-plate-to);
+  --color-logo-plate-deep: var(--logo-plate-deep);
+  --color-chip: var(--chip-bg);
+  --color-chip-foreground: var(--chip-fg);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -137,6 +189,17 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--thq-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
@@ -383,7 +446,7 @@
   background: linear-gradient(135deg,
       transparent 0%,
       transparent 40%,
-      rgba(251, 175, 58, 0.15) 50%,
+      color-mix(in oklab, var(--thq-amber-500) 15%, transparent) 50%,
       transparent 60%,
       transparent 100%);
   background-size: 200% 200%;
@@ -430,12 +493,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.4 0.02 270);
+  background: var(--thq-slate-500);
   border-radius: 3px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: oklch(0.3 0.02 270);
+  background: var(--thq-ink-700);
 }
 
 /* Horizontal line animated */
@@ -455,7 +518,7 @@
 
 /* Selection color */
 ::selection {
-  background: oklch(0.78 0.16 65 / 0.3);
+  background: color-mix(in oklab, var(--thq-amber-500) 30%, transparent);
   color: inherit;
 }
 /* Respect the OS "reduce motion" setting: kill the decorative loops,

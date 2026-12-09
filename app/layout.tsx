@@ -1,49 +1,64 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Geist_Mono } from 'next/font/google'
+import { Roboto, Outfit, Geist_Mono } from 'next/font/google'
 import Script from 'next/script'
-import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LanguageProvider } from '@/components/language-provider'
 import './globals.css'
 
-const _inter = Inter({
+// Roboto: the brand manual's text face.
+const roboto = Roboto({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '700'],
+  variable: '--font-roboto',
+  display: 'swap',
 })
 
-const _geistMono = Geist_Mono({
+// Outfit stands in for Code Next (the manual's display face) until its licensed
+// web files are added; see the @font-face slot in public/assets/home.css.
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-outfit',
+  display: 'swap',
+})
+
+const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
 })
 
+const TITLE = 'Software a medida para empresas y fábricas | Thorque'
+const DESCRIPTION =
+  'Software a medida para empresas y fábricas: control de producción, integración de sistemas e inteligencia artificial. Diagnóstico gratis, desde Rosario.'
+
 export const metadata: Metadata = {
-  title: 'Thorque Software | Infraestructura Digital para Empresas',
-  description:
-    'Automatizamos procesos, integramos sistemas y desarrollamos software a medida para empresas que necesitan escalar su operación digital.',
+  metadataBase: new URL('https://thorque.com.ar'),
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
-    'desarrollo de software',
-    'automatización empresarial',
-    'integraciones CRM',
-    'bots para empresas',
-    'soluciones tecnológicas',
-    'integraciones API',
-    'software a medida',
-    'inteligencia artificial empresarial',
+    'software a medida para empresas',
+    'software para fábricas',
+    'control de producción',
+    'digitalizar procesos',
+    'integración de sistemas',
+    'automatización de procesos',
+    'inteligencia artificial para empresas',
+    'desarrollo de software en Rosario',
   ],
   openGraph: {
-    title: 'Thorque Software | Infraestructura Digital para Empresas',
-    description:
-      'Automatizamos procesos, integramos sistemas y desarrollamos software a medida para empresas.',
-    url: 'https://thorque.com.ar',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: 'https://thorque.com.ar/',
     siteName: 'Thorque Software',
     locale: 'es_AR',
     type: 'website',
+    images: [{ url: '/assets/share.jpg', width: 1200, height: 630, alt: 'Maqueta de una fábrica conectada a un sistema a medida de Thorque Software' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Thorque Software | Infraestructura Digital',
-    description:
-      'Automatizamos la infraestructura digital de empresas.',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/assets/share.jpg'],
   },
   robots: {
     index: true,
@@ -53,6 +68,8 @@ export const metadata: Metadata = {
     icon: '/icon.svg',
     apple: '/icon.svg',
   },
+  // read by the home page's design system (public/assets): the kind of page it is
+  other: { 'site-kind': 'software', 'page-type': 'software' },
 }
 
 // Organization / ProfessionalService — grafo global del sitio.
@@ -65,7 +82,10 @@ const organizationSchema = {
   url: 'https://thorque.com.ar/',
   description:
     'Empresa argentina de desarrollo de software a medida, automatización de procesos, integración de sistemas y agentes con inteligencia artificial para empresas en crecimiento.',
-  slogan: 'Automatizamos la infraestructura digital de tu empresa',
+  slogan: 'Ordenamos la operación de tu empresa con tecnología a medida',
+  logo: 'https://thorque.com.ar/thorque-dark.svg',
+  image: 'https://thorque.com.ar/assets/share.jpg',
+  foundingLocation: { '@type': 'Place', name: 'Rosario, Santa Fe, Argentina' },
   areaServed: [
     { '@type': 'Country', name: 'Argentina' },
     { '@type': 'Place', name: 'LATAM' },
@@ -86,6 +106,9 @@ const organizationSchema = {
     'Agentes de inteligencia artificial',
     'Bots de WhatsApp con IA',
     'Dashboards estratégicos',
+    'Software para fábricas',
+    'Control de producción',
+    'Inteligencia artificial para empresas',
     'Next.js',
     'Node.js',
     'Python',
@@ -111,13 +134,14 @@ const organizationSchema = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FBAF3A' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
     { media: '(prefers-color-scheme: dark)', color: '#131325' },
   ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -126,7 +150,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`${roboto.variable} ${outfit.variable} ${geistMono.variable}`}
+      data-type="software"
+      data-radius="soft"
+      data-buttons="arrow"
+      data-motion=""
+      suppressHydrationWarning
+    >
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
@@ -163,7 +195,6 @@ export default function RootLayout({
             {children}
           </LanguageProvider>
         </ThemeProvider>
-        <Analytics />
       </body>
     </html>
   )

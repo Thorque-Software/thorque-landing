@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { motion } from "framer-motion"
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
 import { useLanguage } from "@/hooks/use-language"
@@ -39,13 +38,13 @@ export function ProjectDetail({ project }: { project: Project }) {
       <Header />
       <main className="relative pt-28">
         <div className="mx-auto max-w-6xl px-6">
-          <Link
-            href="/#portfolio"
+          <a
+            href="/#casos"
             className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             {t("portfolio.back")}
-          </Link>
+          </a>
 
           {/* Title bar */}
           <motion.div
@@ -58,7 +57,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               <div className="flex items-center gap-4">
                 {/* small brand chip — a pill rather than a square, since several
                     of these wordmarks are 3:1 or wider */}
-                <span className="flex h-14 shrink-0 items-center justify-center rounded-2xl border border-border/50 bg-gradient-to-b from-[#F6F4F1] to-[#E4E0DA] px-4">
+                <span className={`flex h-14 shrink-0 items-center justify-center rounded-2xl border border-border/50 px-4 ${project.logoOnDark ? "bg-[var(--thq-ink-900)]" : "bg-gradient-to-b from-logo-plate-from to-logo-plate-to"}`}>
                   <img
                     src={project.logo}
                     alt=""
@@ -72,7 +71,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   {project.name}
                 </h1>
                 {project.ownProduct && (
-                  <span className="shrink-0 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-primary">
+                  <span className="shrink-0 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-accent-text">
                     {t("portfolio.own_product")}
                   </span>
                 )}
@@ -125,7 +124,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.6, delay: i * 0.08 }}
                 >
-                  <h2 className="mb-4 flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.15em] text-primary">
+                  <h2 className="mb-4 flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.15em] text-accent-text">
                     <span className="h-px w-6 bg-primary/50" />
                     {t(`portfolio.${block}`)}
                   </h2>
@@ -142,7 +141,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.6 }}
                 >
-                  <h2 className="mb-5 flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.15em] text-primary">
+                  <h2 className="mb-5 flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.15em] text-accent-text">
                     <span className="h-px w-6 bg-primary/50" />
                     {t("portfolio.what_we_built")}
                   </h2>
@@ -203,22 +202,22 @@ export function ProjectDetail({ project }: { project: Project }) {
 
           {/* Next project + CTA */}
           <div className="mt-20 flex flex-col gap-4 border-t border-border/30 pt-10 sm:flex-row sm:items-center sm:justify-between">
-            <Link
+            <a
               href={`/portfolio/${next.slug}`}
               className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {t("portfolio.next_project")}
               <span className="font-bold text-foreground">{next.name}</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </a>
 
-            <Link
+            <a
               href="/#contact"
               className="inline-flex items-center gap-2 rounded-2xl border border-border/50 px-7 py-3.5 text-sm font-bold text-foreground transition-all hover:border-primary/40 hover:bg-primary/5"
             >
               {t("differentiator.cta")}
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
         </div>
 

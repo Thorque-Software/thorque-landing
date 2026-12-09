@@ -36,18 +36,25 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string {
     return typeof current === "string" ? current : path
 }
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-    const [locale, setLocaleState] = useState<Locale>("es")
+// fixed: the page's own language (the home at / is Spanish, at /en/ English), served in the HTML and never
+// swapped for the stored choice; without it the page follows the visitor's stored choice, as before
+export function LanguageProvider({ children, fixed }: { children: React.ReactNode; fixed?: Locale }) {
+    const [locale, setLocaleState] = useState<Locale>(fixed ?? "es")
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
+        if (fixed) {
+            document.documentElement.lang = fixed
+            setMounted(true)
+            return
+        }
         const stored = localStorage.getItem("thorque-locale") as Locale | null
         if (stored && (stored === "es" || stored === "en")) {
             setLocaleState(stored)
             document.documentElement.lang = stored
         }
         setMounted(true)
-    }, [])
+    }, [fixed])
 
     const setLocale = useCallback((newLocale: Locale) => {
         setLocaleState(newLocale)
