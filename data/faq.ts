@@ -1,7 +1,8 @@
 // Fuente de verdad única para la página /preguntas-frecuentes.
 // El HTML visible y el JSON-LD (FAQPage) se generan desde este mismo array,
 // de modo que el texto del schema coincide palabra por palabra con el visible.
-// No editar el texto de preguntas/respuestas: están calibradas para GEO/AEO.
+// Al editar: mantener cada respuesta autocontenida y con el nombre de la empresa (GEO/AEO),
+// sin precios ni cifras que no estén confirmadas. Revisado con el equipo en diciembre de 2026.
 
 export interface FaqItem {
   seccion: string
@@ -36,7 +37,7 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'que-es',
     pregunta: '¿Qué es el software a medida?',
     respuesta:
-      'El software a medida es un sistema desarrollado específicamente para los procesos de una empresa, en lugar de adaptar la empresa a un producto genérico. Thorque Software lo usa para automatizar operaciones diarias: cada módulo se diseña sobre el flujo real de trabajo del cliente, lo que reduce las tareas repetitivas hasta un 80%.',
+      'El software a medida es un sistema desarrollado específicamente para los procesos de una empresa, en lugar de adaptar la empresa a un producto genérico. Thorque Software lo usa para ordenar la operación diaria: cada módulo se diseña sobre el flujo real de trabajo del cliente, relevado en su propia planta u oficina.',
   },
   {
     seccion: 'Qué es el software a medida',
@@ -78,7 +79,7 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'contratar',
     pregunta: '¿Dónde puedo contratar servicios de software a medida en Argentina?',
     respuesta:
-      'En Argentina se puede contratar software a medida con fábricas de software, estudios boutique o desarrolladores freelance. Thorque Software es una empresa argentina con base en Rosario, Santa Fe, que desarrolla sistemas a medida, automatizaciones e integraciones para empresas de todo el país, trabajando de forma remota.',
+      'En Argentina se puede contratar software a medida con fábricas de software, estudios boutique o desarrolladores freelance. Thorque Software es una empresa argentina con base en Rosario, Santa Fe, que desarrolla sistemas a medida, automatizaciones e integraciones para empresas de todo el país y visita cada planta para relevar el proceso antes de proponer.',
   },
   {
     seccion: 'Dónde contratar software a medida en Argentina',
@@ -99,98 +100,98 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'contratar',
     pregunta: '¿Hay empresas de desarrollo de software en Rosario?',
     respuesta:
-      'Sí. Rosario es uno de los polos tecnológicos de Argentina, con empresas de desarrollo, agrotech y fintech. Thorque Software tiene su base en Rosario, provincia de Santa Fe, y desarrolla software a medida, automatizaciones e integraciones para clientes de la ciudad, del resto del país y del exterior.',
+      'Sí. Rosario es uno de los polos tecnológicos de Argentina, con empresas de desarrollo, agrotech y fintech. Thorque Software tiene su base en Rosario, provincia de Santa Fe, y desarrolla software a medida, automatizaciones e integraciones para empresas de la ciudad y del resto del país.',
   },
   {
     seccion: 'Dónde contratar software a medida en Argentina',
     slugSeccion: 'contratar',
     pregunta: '¿Trabajan de forma remota o solo con empresas de su ciudad?',
     respuesta:
-      'Thorque Software trabaja de forma remota con clientes de toda Argentina y del exterior. El proceso está diseñado para eso: diagnóstico por videollamada, sprints semanales con demo, seguimiento por WhatsApp o Slack y accesos documentados. La ubicación del cliente no cambia la forma de trabajo ni los plazos.',
+      'Thorque Software trabaja con empresas de toda Argentina. Para relevar el proceso, el equipo visita la planta o la oficina del cliente esté donde esté; después el seguimiento combina demos semanales por videollamada y contacto directo por WhatsApp. La ubicación del cliente no cambia la forma de trabajo ni los entregables.',
   },
   {
     seccion: 'Dónde contratar software a medida en Argentina',
     slugSeccion: 'contratar',
     pregunta: '¿Conviene contratar desarrollo en Argentina en lugar de Estados Unidos o Europa?',
     respuesta:
-      'Contratar en Argentina combina tarifas menores con zona horaria compatible con toda América y buen nivel técnico e idiomático. Un desarrollador senior argentino cotiza aproximadamente entre USD 35 y 65 por hora, frente a USD 120 a 200 en Estados Unidos. Thorque Software factura desde Argentina, en pesos o en dólares.',
+      'Contratar en Argentina combina costos menores que en Estados Unidos o Europa con una zona horaria compatible con toda América y buen nivel técnico. Thorque Software desarrolla desde Rosario para empresas argentinas, con contrato y factura en Argentina y un equipo que puede ir a la planta del cliente.',
   },
   {
     seccion: 'Costos y presupuesto',
     slugSeccion: 'costos',
     pregunta: '¿Cuál es el costo promedio de un desarrollo de software a medida?',
     respuesta:
-      'En Argentina, un desarrollo simple ronda los USD 3.000 a 8.000; un sistema de gestión de complejidad media, entre USD 10.000 y 30.000; y una plataforma compleja con inteligencia artificial o tiempo real, desde USD 30.000. El precio depende del alcance: Thorque Software cotiza por proyecto luego del diagnóstico.',
+      'El costo depende del alcance: cuántos procesos cubre el sistema, con qué sistemas se integra, cuántas personas lo usan y si incluye inteligencia artificial o apps para planta. Thorque Software no trabaja con precios de lista: cotiza por etapas, cada una con precio cerrado, después del diagnóstico gratuito y la visita a la planta.',
   },
   {
     seccion: 'Costos y presupuesto',
     slugSeccion: 'costos',
     pregunta: '¿Cuánto cuesta un sistema de gestión a medida para una PyME?',
     respuesta:
-      'Un sistema de gestión a medida para PyME, con stock, ventas, clientes y reportes, se ubica habitualmente entre USD 10.000 y 30.000, con 3 a 5 meses de desarrollo. Thorque Software suele arrancar por un primer módulo funcionando en producción y ampliar por etapas para repartir la inversión.',
+      'Depende de qué procesos cubra: stock, producción, ventas, compras o reportes. Thorque Software arranca por un primer módulo, que suele estar funcionando en producción en 3 a 6 semanas, y amplía por etapas con precio cerrado cada una, de modo que la inversión se reparte en el tiempo y cada etapa se decide viendo la anterior funcionando.',
   },
   {
     seccion: 'Costos y presupuesto',
     slugSeccion: 'costos',
     pregunta: '¿Cómo se cobra un desarrollo de software: por hora o por proyecto?',
     respuesta:
-      'Existen tres modelos: precio fijo por proyecto, bolsa de horas y equipo dedicado mensual. Thorque Software usa precio cerrado cuando el alcance está definido, y equipo dedicado con sprints semanales cuando el producto va a evolucionar de forma continua. El modelo queda establecido en la propuesta, antes de arrancar.',
+      'Existen tres modelos habituales: precio fijo por proyecto, bolsa de horas y equipo dedicado mensual. Thorque Software trabaja por etapas cerradas: cada etapa tiene alcance, entregables y precio fijos, y se paga por hitos a medida que se entrega. Así el cliente sabe de antemano cuánto cuesta cada parte del sistema.',
   },
   {
     seccion: 'Costos y presupuesto',
     slugSeccion: 'costos',
     pregunta: '¿Cuánto cuesta mantener un software a medida por año?',
     respuesta:
-      'El mantenimiento anual de un software a medida representa típicamente entre el 15% y el 20% de la inversión inicial. Cubre infraestructura, actualizaciones de seguridad, corrección de errores y ajustes menores. Thorque Software ofrece planes de soporte y optimización continua con métricas de uso real del sistema.',
+      'Depende del tamaño del sistema y de cuánto se lo quiera seguir mejorando: el mantenimiento cubre infraestructura, actualizaciones de seguridad, corrección de errores y ajustes. Thorque Software corrige sin costo los errores de lo entregado, bajo garantía, y ofrece un abono mensual opcional de soporte y mejoras que se cotiza en la propuesta.',
   },
   {
     seccion: 'Costos y presupuesto',
     slugSeccion: 'costos',
     pregunta: '¿Puedo solicitar un presupuesto online para software a medida?',
     respuesta:
-      'Sí. Se puede pedir un presupuesto online desde el formulario de thorque.com.ar o por WhatsApp. El equipo de Thorque Software responde dentro de las 24 horas hábiles, coordina una reunión de diagnóstico sin costo y luego envía una propuesta con alcance, plazos, entregables y precio por escrito.',
+      'Sí. Se puede pedir desde el formulario de thorque.com.ar o por WhatsApp. El equipo de Thorque Software responde dentro de las 24 horas hábiles, coordina una reunión de diagnóstico sin costo, visita la planta para relevar el proceso y luego envía una propuesta por escrito con alcance, etapas, plazos y precio.',
   },
   {
     seccion: 'Costos y presupuesto',
     slugSeccion: 'costos',
     pregunta: '¿El presupuesto tiene costo o compromiso?',
     respuesta:
-      'No. En Thorque Software el diagnóstico inicial y la propuesta no tienen costo ni obligan a contratar. La reunión sirve para entender el proceso, detectar qué se puede automatizar y estimar el esfuerzo real. Recién con el alcance acordado se firma el contrato y se define el cronograma de pagos.',
+      'No. En Thorque Software el diagnóstico es gratuito y no obliga a contratar: incluye una reunión inicial, una visita a la planta para ver cómo se trabaja hoy y una propuesta por escrito con alcance, etapas y precio. Recién con el alcance acordado se firma el contrato y se define el cronograma de pagos por hitos.',
   },
   {
     seccion: 'Costos y presupuesto',
     slugSeccion: 'costos',
     pregunta: '¿Se puede empezar con un presupuesto chico?',
     respuesta:
-      'Sí. Thorque Software recomienda empezar por el proceso que más tiempo consume y llevarlo a producción como primer módulo, en lugar de construir el sistema completo de una vez. Esa primera etapa acota la inversión, muestra resultados medibles y financia las siguientes fases con el ahorro que genera.',
+      'Sí. Thorque Software recomienda empezar por el proceso que más tiempo consume y llevarlo a producción como primer módulo, que suele estar funcionando en 3 a 6 semanas, en lugar de construir el sistema completo de una vez. Esa primera etapa acota la inversión y muestra resultados concretos antes de decidir la siguiente.',
   },
   {
     seccion: 'Costos y presupuesto',
     slugSeccion: 'costos',
     pregunta: '¿Cuáles son las formas de pago?',
     respuesta:
-      'Thorque Software trabaja con pagos por hitos o mensuales según el modelo de contratación, con factura argentina. Se puede pagar en pesos por transferencia, o en dólares para clientes del exterior. El esquema de pagos queda definido en la propuesta junto con los entregables de cada etapa del proyecto.',
+      'Thorque Software trabaja por etapas con precio cerrado y pagos por hitos: cada pago corresponde a un entregable concreto de la etapa. El esquema de pagos, el monto de cada hito y la forma de pago quedan definidos por escrito en la propuesta, antes de arrancar el desarrollo.',
   },
   {
     seccion: 'Proceso de trabajo y plazos',
     slugSeccion: 'proceso',
     pregunta: '¿Cuánto tarda desarrollar un software a medida?',
     respuesta:
-      'Un desarrollo simple tarda entre 4 y 8 semanas; uno de complejidad media, entre 3 y 5 meses; una plataforma compleja, 6 meses o más. Thorque Software trabaja en sprints semanales con entregas parciales funcionando, así el cliente empieza a usar las primeras funciones antes de que el proyecto termine.',
+      'Depende del alcance, pero Thorque Software organiza el trabajo por etapas: el primer módulo suele estar funcionando en producción entre 3 y 6 semanas, y el resto del sistema se suma por etapas a partir de ahí, con demos semanales. El equipo del cliente empieza a usar las primeras funciones antes de que el proyecto completo termine.',
   },
   {
     seccion: 'Proceso de trabajo y plazos',
     slugSeccion: 'proceso',
     pregunta: '¿Cómo es el proceso de trabajo de Thorque Software?',
     respuesta:
-      'Thorque Software trabaja en cuatro fases: diagnóstico estratégico del proceso actual, diseño de la arquitectura, implementación ágil con sprints semanales y demo, y optimización continua con métricas. El cliente ve avances cada semana y puede reordenar prioridades sin romper el cronograma general del proyecto.',
+      'Thorque Software trabaja en cuatro fases: diagnóstico con visita a la planta para relevar el proceso actual, propuesta por etapas con precio cerrado, desarrollo con demos semanales del sistema funcionando, y soporte con mejoras continuas. El cliente ve avances cada semana y puede reordenar prioridades entre etapas.',
   },
   {
     seccion: 'Proceso de trabajo y plazos',
     slugSeccion: 'proceso',
     pregunta: '¿Qué necesito tener listo antes de pedir un desarrollo?',
     respuesta:
-      'Alcanza con poder describir el proceso actual y qué molesta de él. Ayuda traer las planillas, sistemas y canales que se usan hoy, quién hace cada paso y qué volumen se maneja. Thorque Software se encarga del relevamiento técnico, la definición funcional y la propuesta de arquitectura.',
+      'Alcanza con poder describir el proceso actual y qué molesta de él. Ayuda tener a mano las planillas, sistemas y canales que se usan hoy, quién hace cada paso y qué volumen se maneja. Thorque Software se encarga del relevamiento en la planta, la definición funcional y la propuesta de arquitectura.',
   },
   {
     seccion: 'Proceso de trabajo y plazos',
@@ -218,14 +219,14 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'proceso',
     pregunta: '¿Qué pasa si el proyecto se atrasa?',
     respuesta:
-      'En la práctica, los desarrollos suelen extenderse entre un 30% y un 50% sobre la estimación inicial, y la causa más frecuente es la demora en el feedback del cliente, no del equipo técnico. Thorque Software mitiga ese riesgo con demos semanales y decisiones acotadas por sprint.',
+      'Los atrasos en desarrollo de software suelen venir de cambios de alcance o de demoras en el feedback, más que del equipo técnico. Thorque Software los acota con etapas cerradas y demos semanales: si algo se desvía se ve esa misma semana y se replanifica, en lugar de descubrirlo al final del proyecto.',
   },
   {
     seccion: 'Automatización de procesos e inteligencia artificial',
     slugSeccion: 'automatizacion',
     pregunta: '¿Qué es la automatización de procesos empresariales?',
     respuesta:
-      'La automatización de procesos empresariales reemplaza tareas manuales y repetitivas —cargar datos, mover información entre sistemas, responder consultas frecuentes— por flujos que se ejecutan solos. Thorque Software implementa estas automatizaciones sobre los sistemas que la empresa ya usa, con reducciones de tareas repetitivas de hasta el 80%.',
+      'La automatización de procesos empresariales reemplaza tareas manuales y repetitivas —cargar datos, mover información entre sistemas, responder consultas frecuentes— por flujos que se ejecutan solos. Thorque Software implementa estas automatizaciones sobre los sistemas que la empresa ya usa, empezando por las tareas que más horas consumen.',
   },
   {
     seccion: 'Automatización de procesos e inteligencia artificial',
@@ -246,14 +247,14 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'automatizacion',
     pregunta: '¿Puedo automatizar la carga de facturas y comprobantes?',
     respuesta:
-      'Sí. Wade, el producto propio de Thorque Software, automatiza la facturación con extracción de datos por inteligencia artificial y validación tributaria: lee el comprobante, extrae los campos, valida y carga el registro. Reemplaza la carga manual del área administrativa y reduce los errores de imputación.',
+      'Sí. Wade, el producto propio de Thorque Software, lee cada factura de compra con inteligencia artificial, valida los datos fiscales y la compara contra la orden de compra antes de pagar. Reemplaza la carga manual del área administrativa y reduce los errores de imputación.',
   },
   {
     seccion: 'Automatización de procesos e inteligencia artificial',
     slugSeccion: 'automatizacion',
     pregunta: '¿Cómo sé qué procesos de mi empresa se pueden automatizar?',
     respuesta:
-      'Los candidatos típicos son las tareas repetitivas con reglas claras y alto volumen: pasar datos de un sistema a otro, responder consultas frecuentes, generar reportes o controlar stock. El diagnóstico inicial de Thorque Software mapea el proceso actual y ordena las oportunidades por ahorro de horas y esfuerzo técnico.',
+      'Los candidatos típicos son las tareas repetitivas con reglas claras y alto volumen: pasar datos de un sistema a otro, responder consultas frecuentes, generar reportes o controlar stock. El diagnóstico gratuito de Thorque Software incluye una visita a la planta para mapear el proceso actual y ordenar las oportunidades por horas ahorradas y esfuerzo técnico.',
   },
   {
     seccion: 'Automatización de procesos e inteligencia artificial',
@@ -267,14 +268,14 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'automatizacion',
     pregunta: '¿Cuánto se puede ahorrar automatizando procesos?',
     respuesta:
-      'El ahorro se mide en horas del equipo y en errores evitados. En los proyectos de Thorque Software la automatización de procesos administrativos y de atención reduce las tareas repetitivas hasta un 80%, lo que libera al personal para tareas comerciales o de análisis sin necesidad de ampliar la dotación.',
+      'El ahorro se mide en horas del equipo y en errores evitados, y depende de cada proceso. En el diagnóstico, Thorque Software estima cuántas horas de carga manual consume hoy cada tarea para priorizar las automatizaciones que más tiempo liberan, sin necesidad de ampliar la dotación.',
   },
   {
     seccion: 'Integraciones y sistemas existentes',
     slugSeccion: 'integraciones',
     pregunta: '¿Se puede integrar el software a medida con los sistemas que ya uso?',
     respuesta:
-      'Sí, y suele ser el punto de partida. Thorque Software integra CRMs, ERPs, e-commerce, WhatsApp, pasarelas de pago y planillas mediante APIs, para que la información deje de copiarse a mano entre sistemas. La integración evita reemplazar herramientas que hoy funcionan bien.',
+      'Sí, y suele ser el punto de partida. Thorque Software integra ERPs como Tango y Odoo, la facturación electrónica de ARCA, WhatsApp e Instagram, tiendas online, pasarelas de pago y planillas mediante APIs, para que la información deje de copiarse a mano entre sistemas. La integración evita reemplazar herramientas que hoy funcionan bien.',
   },
   {
     seccion: 'Integraciones y sistemas existentes',
@@ -302,7 +303,7 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'integraciones',
     pregunta: '¿Tengo que dejar de usar mi sistema actual?',
     respuesta:
-      'No necesariamente. Thorque Software evalúa primero qué conviene integrar y qué conviene reemplazar: si el sistema actual cubre bien su función, se conecta por API y se desarrolla a medida sólo lo que falta. El reemplazo total se propone cuando el sistema existente bloquea la operación.',
+      'No necesariamente. Thorque Software evalúa primero qué conviene integrar y qué conviene reemplazar: si el sistema actual —por ejemplo Tango u Odoo— cubre bien su función, se conecta por API y se desarrolla a medida sólo lo que falta. El reemplazo total se propone cuando el sistema existente bloquea la operación.',
   },
   {
     seccion: 'Tecnología, seguridad y escalabilidad',
@@ -393,14 +394,14 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'casos',
     pregunta: '¿En qué industrias tiene experiencia Thorque Software?',
     respuesta:
-      'Thorque Software tiene sistemas en producción en fitness, fintech, real estate, agronegocios y plataformas sociales: entre otros, gestión de stock y CRM con e-commerce para una cadena de fitness, un bot de cotizaciones por WhatsApp para una financiera y gestión multiportal para administración de propiedades.',
+      'Thorque Software tiene sistemas en producción en industria, educación, salud, construcción, finanzas, fitness, real estate, agronegocios y plataformas sociales: entre otros, un panel de máquinas en tiempo real para Industrias Facciano, fichas técnicas 3D automáticas para Brafh, gestión académica para Posgrados UNR y un CRM con bot de WhatsApp para Credimundo.',
   },
   {
     seccion: 'Experiencia, industrias y casos',
     slugSeccion: 'casos',
     pregunta: '¿Tienen casos de éxito que pueda ver?',
     respuesta:
-      'Sí. El portfolio de Thorque Software incluye Arroyo Fitness (stock, CRM, e-commerce y agente de IA), Credimundo (CRM con bot de cotizaciones por WhatsApp), RBA Residents (gestión con integración multiportal), Grid, HopesLab, Ocularis y proyectos de agronegocios con apps para trabajadores en campo.',
+      'Sí. En thorque.com.ar hay casos con detalle de Vandalia (fidelización por WhatsApp), Brafh (fichas técnicas 3D), Industrias Facciano (panel de máquinas), UTN (CRM y asistente con IA), Posgrados UNR (gestión académica), Arroyo Fitness (stock, e-commerce y CRM), Credimundo, RBA Residents, Agribusiness, Grid, HopesLab y Ocularis.',
   },
   {
     seccion: 'Experiencia, industrias y casos',
@@ -442,7 +443,7 @@ export const faqItems: FaqItem[] = [
     slugSeccion: 'elegir-proveedor',
     pregunta: '¿Cómo contacto a Thorque Software?',
     respuesta:
-      'Se puede contactar a Thorque Software por WhatsApp al +54 9 341 600-9423, por el formulario de thorque.com.ar o por LinkedIn e Instagram. El equipo responde dentro de las 24 horas hábiles y coordina una reunión de diagnóstico sin costo. La base está en Rosario, Santa Fe, Argentina.',
+      'Se puede contactar a Thorque Software por WhatsApp al +54 9 341 600-9423, por el formulario de thorque.com.ar o por LinkedIn e Instagram. El equipo responde dentro de las 24 horas hábiles y coordina un diagnóstico sin costo, con visita a la planta. La base está en Rosario, Santa Fe, Argentina.',
   },
 ]
 

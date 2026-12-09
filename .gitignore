@@ -8,3 +8,8 @@ node_modules/
 .next/
 .env*.local
 .DS_Store
+# herramientas locales y originales (no se publican)
+.playwright-mcp/
+.taste-skill/
+fotos-originales/
+tsconfig.tsbuildinfo

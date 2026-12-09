@@ -163,7 +163,11 @@
       "internal_app": "App de gestión interna",
       "field_staff": "Colaboradores de campo",
       "management_system": "Sistema de gestión",
-      "integration": "Integración"
+      "integration": "Integración",
+      "fidelizacion": "Fidelización",
+      "fichas_3d": "Fichas técnicas 3D",
+      "panel_maquinas": "Panel de máquinas",
+      "academico": "Gestión académica"
     },
     "challenge": "El desafío",
     "solution": "La solución",
@@ -213,6 +217,31 @@
         "solution": "Desarrollamos una plataforma social orientada a conectar personas cercanas en tiempo real. Mediante geolocalización, los usuarios descubren perfiles en su zona, envían solicitudes de conexión y chatean al instante, individual o en grupo. Suma un feed social con publicaciones, comentarios y reacciones, perfiles con seguimiento y notificaciones, y un panel de administración para moderar usuarios, publicaciones y comentarios. Además, no conecta solo personas: también acerca a los usuarios a los negocios cercanos de su entorno.",
         "result": "Una comunidad local viva y ordenada: la gente encuentra a otros y a los comercios de su zona, conversa en tiempo real y participa de un feed social, todo con moderación de por medio.",
         "tagline": "Plataforma social que conecta por geolocalización a personas y comercios de la misma zona, con chat en tiempo real, feed y moderación."
+      },
+      "vandalia": {
+        "tagline": "Fidelización y recompra por WhatsApp para una marca de indumentaria deportiva, con las ventas del ERP como base.",
+        "challenge": "Las ventas de mostrador quedaban en el ERP sin una base de clientas que se pudiera usar. No se medía la recompra y la atención por WhatsApp dependía del celular de cada local.",
+        "solution": "Desarrollamos un sistema de fidelización que sincroniza ventas, clientas, productos y stock desde el ERP Yavu. Segmenta a cada clienta por categoría, talle y ciclo de recompra, muestra los indicadores por local y atiende las consultas frecuentes con un bot de WhatsApp que usa el stock real y deriva al local. Las promociones salen según el historial de cada clienta, con calendario de envíos y control de frecuencia."
+      },
+      "brafh": {
+        "tagline": "Fichas técnicas con modelo 3D generadas desde la cotización, para un fabricante de equipamiento gastronómico.",
+        "challenge": "Por cada cotización, la oficina técnica modelaba el producto en SolidWorks solo para armar la ficha comercial. Eso consumía horas de diseño en modelos que no se fabricaban y hacía que el área comercial dependiera de diseño.",
+        "solution": "Desarrollamos una aplicación web integrada con Odoo en ambos sentidos. Cada producto tiene un modelo 3D paramétrico que se arma con las medidas y opciones de la cotización, se ajusta en un visor 3D en el navegador y genera la ficha técnica en PDF con sus vistas y cotas, con historial por cotización."
+      },
+      "industrias-facciano": {
+        "tagline": "Panel de máquinas en tiempo real y bots de WhatsApp con IA para una fábrica de bolsas y bobinas.",
+        "challenge": "El monitoreo de planta estaba obsoleto: perdía datos y no mostraba la velocidad ni la producción por turno. Los partes se cargaban a mano y no se conocía el estado real de cada máquina.",
+        "solution": "Desarrollamos un colector que lee los PLC de las máquinas en forma continua, con resguardo ante cortes de internet, y un tablero web que muestra el estado, la velocidad y la producción del turno de cada máquina. Suma históricos, alarmas, turnos automáticos e informes en Excel y PDF. Dos bots de WhatsApp con IA atienden consultas y toman pedidos."
+      },
+      "utn": {
+        "tagline": "Mesa de atención unificada y asistente con IA para la Secretaría de Extensión Universitaria de la UTN Rosario.",
+        "challenge": "Las consultas sobre unas 90 propuestas de formación llegaban por WhatsApp, Messenger e Instagram. Cada canal se atendía por separado, sin historial común ni control de lo que quedaba sin responder.",
+        "solution": "Montamos una mesa de atención que reúne los tres canales en una sola bandeja, con historial por persona, asignación y respuestas rápidas. Un asistente con IA lee el sitio oficial una vez por día, arma el catálogo de cursos con fechas, modalidad y aranceles, responde citando la ficha oficial y deriva a una persona con el historial completo."
+      },
+      "posgrados-unr": {
+        "tagline": "Sistema de gestión académica para la Escuela de Posgrado y Educación Continua de Ingeniería de la UNR.",
+        "challenge": "La Escuela de Posgrado necesitaba reemplazar su sistema anterior de gestión académica para ordenar las inscripciones y seguir el progreso de cada alumno.",
+        "solution": "Desarrollamos una plataforma web para gestionar carreras, materias, cursadas y cohortes, con el estado de cada alumno desde que se interesa hasta que egresa. Incluye mails masivos y segmentados, roles y permisos, auditoría, autogestión de alumnos y la migración de los datos del sistema anterior."
       }
     },
     "visit_site": "Visitar sitio",
@@ -271,5 +300,288 @@
     "operational": "Sistemas operativos",
     "testimonial": "Thorque transformó toda nuestra operación digital. El tiempo de respuesta bajó de 48h a menos de 2h.",
     "testimonial_author": "CTO, Fintech LATAM"
+  },
+  "home": {
+    "skip": "Saltar al contenido",
+    "nav": {
+      "clients": "Clientes",
+      "solutions": "Soluciones",
+      "cases": "Casos",
+      "wade": "Wade",
+      "team": "Equipo",
+      "faq": "Preguntas",
+      "menu": "Menú",
+      "main": "Principal",
+      "lang": "EN",
+      "lang_label": "Cambiar a inglés",
+      "home": "Thorque Software, inicio",
+      "cases_all": "Casos"
+    },
+    "cta": "Pedí tu diagnóstico gratis",
+    "cta_secondary": "Agendar reunión",
+    "hero": {
+      "title": "Ordenamos la operación de tu empresa con tecnología a medida",
+      "title_a": "Ordenamos la operación de tu empresa con",
+      "title_b": "tecnología a medida",
+      "lead": "Reemplazamos planillas, tareas manuales y sistemas que no se hablan por un sistema hecho para tu empresa.",
+      "poster_alt": "Maqueta de una fábrica con tres sectores, máquinas con semáforo de estado y operarios que registran su trabajo en tablets",
+      "demo": "Demo con datos simulados"
+    },
+    "scene": {
+      "sectors": {
+        "production": "Producción",
+        "cutting": "Corte",
+        "warehouse": "Depósito"
+      },
+      "status": {
+        "running": "Produciendo",
+        "setup": "Setup",
+        "stopped": "Parada",
+        "idle": "Sin operario"
+      },
+      "machines": [
+        "Extrusora 1",
+        "Extrusora 2",
+        "Prensa 1",
+        "Prensa 2",
+        "Cortadora 1",
+        "Cortadora 2",
+        "Cinta 1",
+        "Selladora 1",
+        "Empaque 1"
+      ],
+      "operators": [
+        "Juan",
+        "Marta",
+        "Luis",
+        "Carla",
+        "Diego",
+        "Sofía",
+        "Pablo",
+        "Ana"
+      ],
+      "order": "Orden",
+      "stopReason": "Parada: falta material",
+      "shiftCounter": "Producción del turno",
+      "pieces": "piezas",
+      "machinesRunning": "{n} de {total} máquinas produciendo",
+      "pause": "Pausar la demo",
+      "play": "Reanudar la demo"
+    },
+    "clients": {
+      "title": "Empresas que ordenaron su operación con Thorque.",
+      "title_muted": "Fábricas, comercios, universidades y estudios.",
+      "logo_alt": "Logo de {name}",
+      "case_label": "Ver el caso de {name}",
+      "all_cases": "Ver los casos en detalle",
+      "types": {
+        "vandalia": "Fidelización de clientes por WhatsApp",
+        "brafh": "Fichas técnicas 3D automáticas",
+        "facciano": "Panel de máquinas en tiempo real",
+        "utn": "CRM y asistente con IA",
+        "unr": "Sistema de gestión académica",
+        "arroyo": "Stock, ecommerce y CRM",
+        "credimundo": "CRM y bot de WhatsApp",
+        "rba": "Gestión de leads inmobiliarios",
+        "agribusiness": "App de gestión en campo",
+        "grid": "App social por cercanía",
+        "hopeslab": "App para deportistas",
+        "ocularis": "Recordatorios de turnos",
+        "gaje": "App y entradas para eventos",
+        "disden": "Bot con IA y placas automáticas",
+        "axeros": "Sistema de gestión de obra",
+        "silvestres": "Tienda online",
+        "gabbee": "Sistema de gestión",
+        "wade": "Control de facturas de compra"
+      }
+    },
+    "solutions": {
+      "title": "Software a medida, integraciones e inteligencia artificial.",
+      "title_muted": "Cada sistema parte de cómo trabaja tu empresa.",
+      "items": [
+        {
+          "title": "Sistema de gestión en lugar de planillas",
+          "text": "Stock, pedidos y producción en un solo lugar, con los datos al día para todo el equipo.",
+          "alt": "Pantalla del sistema de stock de Arroyo Fitness con el listado de productos"
+        },
+        {
+          "title": "Integración con los sistemas que ya usás",
+          "text": "Integramos tu ERP, Tango, Odoo, la tienda online y los portales, así cada dato se carga una sola vez.",
+          "alt": "Pantalla del sistema de RBA Residents con los leads reunidos de varios portales"
+        },
+        {
+          "title": "Bots de WhatsApp con inteligencia artificial para empresas",
+          "text": "Bots de WhatsApp que cotizan, informan precios y stock reales y derivan a una persona.",
+          "alt": "Bandeja de conversaciones de Credimundo con el bot de WhatsApp respondiendo"
+        },
+        {
+          "title": "Tablets y paneles para la planta",
+          "text": "Tablets y paneles para que cada operario registre su trabajo y veas el estado de cada máquina.",
+          "alt": "Planta con máquinas y una tablet que muestra el estado de producción de cada una, su operario y las piezas del día"
+        }
+      ]
+    },
+    "statement": {
+      "title": "Tu operación, sin planillas sueltas",
+      "text": "Un solo sistema para producción, stock, compras y ventas, hecho sobre la forma en que ya trabaja tu equipo."
+    },
+    "cases": {
+      "title": "Casos de software a medida en producción.",
+      "title_muted": "Sistemas que nuestros clientes usan todos los días.",
+      "more": "Más casos",
+      "items": [
+        {
+          "slug": "brafh",
+          "title": "Brafh arma sus fichas técnicas 3D desde la cotización",
+          "text": "Cada producto se configura con sus medidas en un visor 3D y la ficha técnica sale sola, integrada con Odoo.",
+          "link": "Ver el caso de Brafh",
+          "alt": "Configurador 3D de una mesada en el sistema de Brafh"
+        },
+        {
+          "slug": "industrias-facciano",
+          "title": "Industrias Facciano ve su planta en tiempo real",
+          "text": "Un tablero lee los PLC de cada máquina y muestra estado, velocidad y producción del turno sobre el mapa de la nave.",
+          "link": "Ver el caso de Industrias Facciano",
+          "alt": "Panel de planta 3D con el estado de las máquinas de Industrias Facciano"
+        },
+        {
+          "slug": "arroyo-fitness",
+          "title": "Arroyo Fitness integró stock, tienda y pagos",
+          "text": "Un sistema de stock conectado a un ecommerce nuevo, con pagos automatizados y un CRM con agente de IA.",
+          "link": "Ver el caso de Arroyo Fitness",
+          "alt": "Tienda online de Arroyo Fitness"
+        },
+        {
+          "slug": "ocularis",
+          "title": "Ocularis automatizó los recordatorios de turnos",
+          "text": "La clínica sube el Excel de su ERP y el sistema avisa a cada paciente y registra las confirmaciones.",
+          "link": "Ver el caso de Ocularis",
+          "alt": "Panel de recordatorios de turnos de Ocularis"
+        },
+        {
+          "slug": "hopeslab",
+          "title": "HopesLab reúne a la comunidad del deporte",
+          "text": "Una app donde deportistas, clubes y entrenadores se encuentran y publican oportunidades.",
+          "link": "Ver el caso de HopesLab",
+          "alt": "Pantalla de la app HopesLab"
+        }
+      ]
+    },
+    "wade": {
+      "title": "Wade, el software que controla tus facturas de compra.",
+      "text": "Wade es nuestra plataforma para compras y administración de una planta. Lee cada factura con IA, valida los datos fiscales y la compara contra la orden de compra antes de pagar.",
+      "facts": [
+        "Carga de facturas sin tipeo",
+        "Validación fiscal automática",
+        "Conciliación contra la orden de compra"
+      ],
+      "button": "Probar Wade",
+      "alt": "Pantalla de Wade con una factura de compra y los datos que leyó: tipo, número, CAE, emisor e ítems"
+    },
+    "team": {
+      "title": "El equipo de Thorque.",
+      "title_muted": "Cinco ingenieros en sistemas de Rosario.",
+      "intro": "Las mismas personas que relevan tu operación diseñan, construyen y mantienen el sistema.",
+      "role": "Ingeniero en Sistemas",
+      "photo_alt": "Retrato de {name}",
+      "partners_title": "Empresas asociadas",
+      "partners_text": "Empresas con las que desarrollamos proyectos en conjunto.",
+      "partner_label": "Visitar el sitio de {name}",
+      "meet_title": "Hablá con quien va a construir tu sistema",
+      "meet_cta": "Agendar reunión",
+      "meet_note": "30 minutos, sin costo"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes sobre software a medida",
+      "text": "Las seis consultas que más recibimos antes de empezar un proyecto.",
+      "link": "Leer las 59 preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Qué incluye el diagnóstico gratis para empresas?",
+          "a": "El diagnóstico de Thorque Software incluye una reunión para entender la operación, una visita a la planta para ver cómo se trabaja hoy y una propuesta por escrito con alcance, etapas y precio. No tiene costo ni obliga a contratar."
+        },
+        {
+          "q": "¿Vienen a ver la planta de la fábrica?",
+          "a": "Sí. Para relevar el proceso, el equipo de Thorque Software visita la planta o la oficina de la empresa, esté donde esté en Argentina. Ver cómo se trabaja de verdad es lo que permite proponer un sistema que el equipo realmente use."
+        },
+        {
+          "q": "¿Cuánto cuesta un software a medida?",
+          "a": "Depende de cuántos procesos cubra, con qué sistemas se integre y cuántas personas lo usen. Thorque Software no tiene precios de lista: después del diagnóstico cotiza por etapas, cada una con precio cerrado y pagos por hito."
+        },
+        {
+          "q": "¿Cuánto tarda un software a medida en estar funcionando?",
+          "a": "El primer módulo suele estar funcionando en producción en 3 a 6 semanas. El resto del sistema se suma por etapas, con demos semanales, así el equipo empieza a usarlo antes de que el proyecto completo termine."
+        },
+        {
+          "q": "¿Las empresas tienen que dejar los sistemas que ya usan?",
+          "a": "No necesariamente. Thorque Software integra Tango, Odoo, la facturación electrónica de ARCA, WhatsApp y planillas por API, y desarrolla a medida solo lo que falta. El reemplazo se propone cuando el sistema actual frena la operación."
+        },
+        {
+          "q": "¿De quién es el software y qué pasa después de la entrega?",
+          "a": "El código y los datos son del cliente, en su repositorio y en su cuenta de infraestructura. Thorque Software corrige sin costo los errores de lo entregado, bajo garantía, y ofrece un abono mensual opcional de soporte y mejoras."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Pedí tu diagnóstico gratis y sin compromiso",
+      "text": "Contanos cómo trabaja hoy tu empresa. Esto es lo que recibís, sin costo:",
+      "steps": [
+        "Una reunión de 30 minutos para entender tu operación",
+        "Una visita a tu planta para ver cómo se trabaja hoy",
+        "Una propuesta concreta, con alcance, etapas y precio"
+      ],
+      "whatsapp": "Escribir por WhatsApp",
+      "calendly": "Agendar reunión",
+      "email": "Enviar un email",
+      "faq": "Leer las preguntas frecuentes",
+      "name": "Nombre completo",
+      "email_label": "Email corporativo",
+      "message": "Contanos sobre tu operación",
+      "name_error": "Escribí tu nombre y apellido.",
+      "email_error": "Escribí un email con @, como nombre@empresa.com.",
+      "message_error": "Contanos en una o dos líneas qué querés ordenar.",
+      "sent": "Tu pedido de diagnóstico fue enviado. Te respondemos dentro de las 24 horas hábiles.",
+      "failed": "No pudimos enviar el pedido. Probá de nuevo o escribinos por WhatsApp.",
+      "reply": "Respondemos dentro de las 24 horas hábiles.",
+      "office": "Mendoza 1125, Rosario",
+      "office_label": "Ver la oficina de Thorque en Mendoza 1125, Rosario, en el mapa",
+      "map_title": "Mapa de la oficina de Thorque en Mendoza 1125, Rosario"
+    },
+    "close": {
+      "title": "Diagnóstico gratis para empresas y fábricas",
+      "text": "Una reunión para entender tu operación y una propuesta concreta, sin costo."
+    },
+    "footer": {
+      "lede": "Software a medida para empresas y fábricas.",
+      "company": "Empresa",
+      "solutions": "Soluciones",
+      "help": "Ayuda",
+      "legal": "Legal",
+      "faq": "Preguntas frecuentes",
+      "contact": "Contacto",
+      "privacy": "Privacidad",
+      "terms": "Condiciones",
+      "location": "Mendoza 1125, Rosario, Santa Fe, Argentina",
+      "rights": "Thorque Software",
+      "trademarks": "Los nombres y logos son marcas de sus dueños.",
+      "linkedin": "Thorque en LinkedIn",
+      "instagram": "Thorque en Instagram",
+      "facebook": "Thorque en Facebook"
+    },
+    "alliances": {
+      "eyebrow": "Alianzas",
+      "title": "Con el sello de calidad de la UTN Rosario.",
+      "text": "Trabajamos junto a la Facultad Regional Rosario de la Universidad Tecnológica Nacional, la universidad pública que forma a los ingenieros del país. Esa alianza respalda cómo pensamos, diseñamos y probamos cada sistema que entregamos.",
+      "link": "Conocé la UTN Rosario",
+      "photo_alt": "El equipo de Thorque en la UTN Facultad Regional Rosario"
+    },
+    "allies": {
+      "title": "Empresas aliadas.",
+      "title_muted": "Lo mejor de cada rubro, del mismo lado.",
+      "text": "Cada proyecto se arma con el equipo que mejor lo resuelve. Streambe, referente en agentes de IA, y las empresas con las que construimos."
+    },
+    "operation": {
+      "cta": "Contanos cómo trabajan hoy"
+    }
   }
 }

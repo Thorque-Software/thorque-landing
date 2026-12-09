@@ -1,0 +1,395 @@
+/* Thorque home: the brand's palette on the kit's tokens, then page CSS. Loaded last, after the kit
+   (system.css, ui/cards.css, motion/motion.css, backgrounds/backgrounds.css, layout/layout.css,
+   icons/icon.css). The kit's own files are never edited.
+
+   Palette: the brand manual's three colours on white (#131325, #FBAF3A, #F8770B), as printed by
+   start.mjs brand. Type: Roboto for text and, for display, Code Next with Outfit standing in until
+   the licensed files are dropped in public/fonts (see the @font-face below). */
+
+/* Code Next, the manual's display face. Until its licensed .woff2 files are in public/fonts this
+   only matches a copy installed on the visitor's machine, so no request is made and nothing 404s.
+   To switch it on: add public/fonts/CodeNext-Bold.woff2 and put
+   url("/fonts/CodeNext-Bold.woff2") format("woff2") first in src. */
+@font-face {
+  font-family: "Code Next";
+  src: local("Code Next Bold"), local("CodeNext-Bold");
+  font-weight: 600 800;
+  font-display: swap;
+}
+
+:root {
+  --p-bg: #ffffff; --p-surface: #f6f5f2; --p-ink: #131325; --p-muted: #6a6b78;
+  --p-accent: #f8770b; --p-accent-ink: #131325; --p-action: #f8770b; --p-action-ink: #131325;
+  --p-inv-bg: #131325; --p-inv-surface: #202032; --p-inv-ink: #ffffff; --p-inv-muted: #9b9ca5;
+  --p-inv-accent: #f8770b; --p-inv-accent-ink: #131325; --p-inv-action: #f8770b; --p-inv-action-ink: #131325;
+  --font-display: "Code Next", var(--font-outfit), "Outfit", system-ui, sans-serif;
+  --font-text: var(--font-roboto), "Roboto", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --display-weight: 600; --display-tracking: -0.03em; --display-tracking-xl: -0.04em;
+  /* the fixed h1 is 59 characters: one step under the kit's hero size so it stands on three lines */
+  --ly-scale: .72;
+  /* the lit ground behind screenshots: the brand's warm white with the orange in one corner */
+  --ground-bg: #efede8; --ground-surface: #f8f7f4; --ground-ink: #131325; --ground-muted: #5d5e6b; --ground-accent: #f8770b;
+  --g-alt: var(--p-surface);
+  --brand-amber: #fbaf3a;
+  --plate: #ffffff; --plate-dark: #131325;
+  color-scheme: light;
+}
+/* the dark variant (next-themes sets .dark on <html>): the manual's dark ground with white text */
+html.dark {
+  --p-bg: #131325; --p-surface: #202032; --p-ink: #ffffff; --p-muted: #9b9ca5;
+  --p-accent: #f8770b; --p-accent-ink: #131325; --p-action: #f8770b; --p-action-ink: #131325;
+  --p-inv-bg: #0c0c1a; --p-inv-surface: #1a1a2c; --p-inv-ink: #ffffff; --p-inv-muted: #9b9ca5;
+  --ground-bg: #1a1a2c; --ground-surface: #26263a; --ground-ink: #ffffff; --ground-muted: #9b9ca5;
+  --plate-dark: #0c0c1a;
+  color-scheme: dark;
+}
+
+/* Tailwind (the rest of the site) also has a .start-N utility: an inset. Here it is only the grid's column start. */
+.grid > [class*="start-"] { inset-inline-start: auto; }
+
+/* ---------------------------------------------------------------- logo */
+.nav__logo img, .footer .nav__logo img { height: 30px; }
+.logo--on-dark { display: none; }
+html.dark .logo--on-light { display: none; }
+html.dark .logo--on-dark { display: block; }
+.nav__lang { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; font: 600 12px/1 var(--font-text); letter-spacing: .04em; }
+.nav__lang-opt { display: grid; place-items: center; min-width: 34px; height: 28px; padding: 0 8px; border-radius: 999px; color: var(--muted); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.nav__lang-opt[aria-current="true"] { background: var(--ink); color: var(--bg); }
+@media (hover: hover) and (pointer: fine) { .nav__lang:hover .nav__lang-opt:not([aria-current]) { color: var(--ink); } }
+
+/* ---------------------------------------------------------------- hero: the factory on the stage */
+/* the kit treats a <picture> on the stage as a full-bleed photograph; this one is the product itself
+   on the page's ground: across the wrap, no box, the same room as a cut-out */
+.hero--product .hero__stage:has(> picture.factory__poster) {
+  min-height: 300px; margin-inline: 0; margin-top: var(--s-6); margin-bottom: calc(var(--s-5) - var(--hpadb, 64px));
+  border-radius: 0; background: none; overflow: visible;
+}
+/* The entrance, one gesture (the kit's data-enter owns the words and carries the stage):
+     h1, lead, buttons   lead and support   the kit's entrance on load
+     stage with poster   carried            enters once with the hero, the poster already painted
+     live scene          together           fades in over the poster in 320ms on its first frame; the
+                                            poster is that same frame (t = 13 s), so nothing moves
+     poster              static             held at full opacity under the scene, removed when the fade ends
+                                            (two half-faded copies of one picture would dip in the middle)
+     counters, bubbles   decoration         part of the scene's layer: they are in the poster too, in place
+   Reduced motion, data saver or no WebGL: the poster stays and the scene is never loaded. */
+.factory__poster { position: absolute; inset: 0; display: block; }
+[data-live] > .factory__poster { opacity: 0; transition: opacity 0s linear 320ms; }
+[data-live] > .factory__live { opacity: 1; }
+.factory__poster > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.factory__live { opacity: 0; transition: opacity 320ms var(--ease); }
+.factory__demo {
+  position: absolute; right: 52px; bottom: 10px; z-index: 3; margin: 0; padding: 6px 12px; border-radius: 999px;
+  font: 500 var(--t-label)/1.4 var(--font-text); color: var(--ink);
+  background: color-mix(in oklab, var(--bg) 88%, transparent); border: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: reduce) { .factory__poster, .factory__live { transition: none !important; } }
+@media (max-width: 639px) {
+  .hero--product .hero__stage:has(> picture.factory__poster) { flex: 1 1 auto; aspect-ratio: auto; min-height: 280px; margin-top: var(--s-5); margin-bottom: 0; }
+}
+
+/* ---------------------------------------------------------------- clients: a wall of logos, every client the same size */
+.client { display: flex; flex-direction: column; color: inherit; }
+.client__plate, .partner { display: flex; align-items: center; justify-content: center; }
+.client__plate {
+  height: 92px; padding: 16px 24px; border-radius: var(--r-md); border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--plate), color-mix(in oklab, var(--plate) 94%, var(--p-surface)));
+  transition: border-color var(--dur) var(--ease);
+}
+.client__plate--dark { background: linear-gradient(180deg, var(--plate-dark), var(--plate-dark)); }
+@media (hover: hover) and (pointer: fine) { a.client:hover .client__plate { border-color: var(--line-strong); } }
+a.client:active .client__plate { border-color: var(--line-strong); }
+.client__plate img, .partner img { flex: 0 1 auto; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.client__name { margin-top: 8px; font: 500 var(--t-small)/1.4 var(--font-text); color: var(--ink); }
+.client__type { font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+.client--more { justify-content: space-between; padding: 20px; border-radius: var(--r-md); background: var(--p-inv-bg); color: var(--p-inv-ink); }
+.client__more { font: var(--display-weight) var(--t-card)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.client--more .m-arrow { width: 20px; height: 20px; align-self: flex-end; fill: none; stroke: var(--brand-amber); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html.dark .client--more { outline: 1px solid var(--line); }
+@media (max-width: 1023px) { #clientes .grid > .client { grid-column: auto / span 4; } }
+@media (max-width: 639px) {
+  #clientes .grid > .client { grid-column: auto / span 6; }
+  .client__plate { height: 80px; padding: 14px 18px; }
+}
+
+/* ---------------------------------------------------------------- screenshots in panels and frames */
+#soluciones .panel { --p-h: 300px; }
+.panel > .frame__img, .shot { object-position: 0 0; }
+.shot {
+  width: 920px; height: auto; border-radius: var(--r-md) 0 0 0;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgb(19 19 37 / .35);
+}
+#casos .panel { --p-h: 200px; }
+#casos .card > p { min-height: 3lh; }
+.case-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); margin-top: var(--s-4); font-size: var(--t-small); }
+.case-links > li:first-child { color: var(--muted); }
+@media (max-width: 639px) { .case-links a { display: inline-flex; align-items: center; min-height: 44px; } }
+.case-links a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .case-links a:hover { text-decoration-color: currentColor; } }
+@media (max-width: 639px) { #soluciones .panel { --p-h: 180px; } #casos .panel { --p-h: 136px; } #casos .card > p { min-height: 0; } }
+
+/* Wade: its facts as plain lines */
+.facts { display: grid; gap: var(--s-2); margin-top: var(--s-5); }
+.facts > li { display: flex; gap: var(--s-3); align-items: baseline; }
+.facts > li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); translate: 0 -2px; }
+.split-text > * + * { margin-top: var(--s-5); }
+.split-text > p { font-size: var(--t-lead); line-height: 1.5; max-width: 46ch; }
+
+/* ---------------------------------------------------------------- team and partners: two rows of five, line to line */
+.member { display: flex; flex-direction: column; color: inherit; }
+.member--more { text-decoration: none; }
+.member__more { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 auto; min-height: 160px; padding: 20px; border-radius: var(--r-lg); background: var(--p-inv-bg); color: var(--p-inv-ink); }
+.member__more-title { font: var(--display-weight) var(--t-card)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.member__more .m-arrow { width: 20px; height: 20px; align-self: flex-end; fill: none; stroke: var(--brand-amber); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html.dark .member__more { outline: 1px solid var(--line); }
+.partners { margin-top: var(--s-7); align-items: center; }
+.member__photo { position: relative; overflow: clip; aspect-ratio: 1; border-radius: var(--r-lg); background: var(--surface); }
+.member__photo > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.member__name { margin-top: var(--s-3); font: 500 var(--t-body)/1.3 var(--font-text); }
+.member__role { font-size: var(--t-small); color: var(--muted); }
+.partners-head { display: grid; gap: var(--s-1); }
+.partners-head > h3 { font-size: var(--t-card); line-height: 1.2; }
+.partners-head > p { color: var(--ink); font-size: var(--t-small); line-height: 1.4; }
+.partner {
+  height: 88px; padding: 12px 24px; border-radius: var(--r-md);
+  background: var(--plate); border: 1px solid var(--line); transition: border-color var(--dur) var(--ease);
+}
+.partner--dark { background: var(--plate-dark); }
+@media (hover: hover) and (pointer: fine) { a.partner:hover { border-color: var(--line-strong); } }
+a.partner:active { border-color: var(--line-strong); }
+@media (max-width: 1023px) { #equipo .grid > :is(.member, .partner) { grid-column: auto / span 4; } #equipo .grid > .partners-head { grid-column: 1 / -1; } }
+@media (max-width: 639px) {
+  #equipo .grid > :is(.member, .partner) { grid-column: auto / span 6; }
+  .partner { height: 92px; padding: 16px 20px; }
+  .partners { margin-top: var(--s-8); }
+}
+
+/* ---------------------------------------------------------------- contact */
+.steps { counter-reset: step; display: grid; gap: var(--s-3); }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: var(--s-3); align-items: baseline; }
+.steps > li::before {
+  content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  font: 500 var(--t-small)/1 var(--font-text); background: var(--accent); color: var(--accent-ink);
+}
+.contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0 var(--s-6); }
+.contact-link { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; font-weight: 500; }
+.contact-link :is(img, svg) { flex: none; width: 24px; height: 24px; }
+@media (hover: hover) and (pointer: fine) { .contact-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+@media (max-width: 639px) { .contact-links { grid-template-columns: 1fr; } }
+.form-card { padding: var(--s-7); border-radius: var(--r-lg); background: var(--g-alt); }
+.form-card .field :is(input, textarea) { background: var(--bg); color: var(--ink); }
+.form-card .btn-row .btn { width: 100%; justify-content: center; }
+.form-card .field textarea { min-height: 200px; }
+@media (max-width: 639px) { .form-card { padding: var(--s-5); } .form { grid-template-columns: 1fr; } }
+
+/* ---------------------------------------------------------------- footer */
+.footer__where { font-size: var(--t-small); color: var(--muted); }
+.footer__legal a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.socials svg { fill: none; }
+
+/* the name across the wrap, line to line: set by hand for "Thorque" in the display face */
+.close__word { font-size: clamp(64px, 21vw, 304px); line-height: .9; overflow: visible; padding-bottom: .16em; }
+
+/* the statement: its line in the ink, the main action under it */
+.mo-la__sub { color: var(--ink); }
+.statement__actions { margin-top: var(--s-6); }
+
+/* the focus ring in the ink: the orange alone is 2.8:1 on white */
+:focus-visible { outline-color: var(--ink); }
+.btn--primary:focus-visible { outline-offset: 3px; }
+
+/* the h1 is fixed by the brief at 59 characters: eight columns hold it on two lines */
+@media (min-width: 1280px) {
+  .hero--product:has(.hero__stage > picture) .hero__head h1 { grid-column: 1 / span 8; }
+}
+
+/* ---- Teléfono: que no se sienta una web embebida ---- */
+html { -webkit-tap-highlight-color: transparent; }            /* el kit ya da :active a cada control */
+a, button, [role="button"] { touch-action: manipulation; }    /* sin espera de doble toque */
+button, .btn { -webkit-user-select: none; user-select: none; }  /* mantener apretado no selecciona la etiqueta */
+@media (pointer: coarse) { .form :is(input, textarea, select) { font-size: 16px; } }  /* iOS no hace zoom al enfocar */
+
+/* hero, 1280 y más: los dos botones en una sola fila, así el pie del texto y el del título coinciden */
+@media (min-width: 1280px) {
+  .hero--product .hero__head > .btn-row { flex-wrap: nowrap; gap: var(--s-2); }
+  .hero--product .hero__head > .btn-row .btn { padding-inline: 14px; white-space: nowrap; }
+}
+@media (min-width: 1280px) { #wade .frame--split { --ratio: 104%; } }   /* el marco llena la pantalla de la sección */
+/* teléfono: el h1 (60 caracteres) entra en dos líneas y los h2 quedan un escalón por debajo */
+@media (max-width: 639px) {
+  .hero--product h1 { font-size: clamp(22px, 6.15vw, 24px); line-height: 1.08; letter-spacing: -0.03em; }
+  main, .closing { --t-h2: 21px; }
+}
+@media (max-width: 639px) {
+  #contact .field textarea { min-height: 88px; }
+  #contact .form-card { padding: var(--s-4); }
+  #contact .steps { margin-top: var(--s-4); }
+  #contact .contact-links { margin-top: var(--s-4); gap: 0; }
+}
+/* tablet: los casos apilados ocupan dos pantallas completas y las soluciones entran en dos */
+@media (min-width: 640px) and (max-width: 1279px) { #casos { --h: 2; } #casos .panel { --p-h: 300px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #soluciones .panel { --p-h: 270px; } }
+/* teléfono: la quinta fila de logos empieza en la pantalla siguiente, no debajo de la barra fija */
+@media (max-width: 639px) { #clientes .section-head { margin-bottom: calc(var(--s-6) + 40px); } }
+
+/* hero: título y bajada a la izquierda, en una columna */
+@media (min-width: 1024px) {
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head { grid-template-rows: auto auto; row-gap: var(--s-4); align-items: end; }
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head h1 { grid-column: 1 / span 9; grid-row: 1; }
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head .hero__lead { grid-column: 1 / span 7; grid-row: 2; max-width: 60ch; align-self: end; }
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head > .btn-row { grid-column: 8 / -1; grid-row: 2; justify-content: flex-end; align-self: end; }
+}
+.nav__lang { flex: none; width: max-content; align-self: center; justify-self: center; }
+
+/* ---------------------------------------------------------------- más marca: acento, rótulos y fondos */
+.h1-accent { background: linear-gradient(90deg, #d95f02, var(--brand-orange, #f8770b) 60%, #f59a1f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.dark .h1-accent { background-image: linear-gradient(90deg, #f8770b, #fbaf3a); }
+.eyebrow { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; margin-bottom: var(--s-3); font: 600 12px/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fbaf3a, #f8770b); }
+section.hero.hero--product { position: relative; isolation: isolate; }
+section.hero.hero--product::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 78% 8%, color-mix(in oklab, #fbaf3a 22%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 12% 96%, color-mix(in oklab, #f8770b 12%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--ink) 13%, transparent) 1px, transparent 1.5px) 0 0 / 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+#operacion.ground-brand { background: linear-gradient(120deg, #fbaf3a, #f8770b 70%); }
+#operacion.ground-brand .btn--primary { background: #131325; color: #fff; }
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) { .eyebrow { display: none; } }   /* donde la pantalla es justa, el rótulo cede */
+@media (max-width: 639px) {
+  #clientes { --hm: 2; }
+  #faq .faq__item { padding-block: var(--s-3); }
+  #faq .faq__item > p { font-size: 15px; line-height: 1.5; }
+}
+
+/* hero: los dos botones van debajo de la maqueta, centrados */
+.hero--product .hero__cta { flex: none; justify-content: flex-start; margin-top: var(--s-5); }
+@media (min-width: 1280px) { section.hero.hero--product:has(.hero__stage > picture) .hero__head .hero__lead { grid-column: 1 / span 8; } }
+@media (max-width: 639px) { .hero--product .hero__cta { margin-top: var(--s-3); } .hero--product .hero__cta .btn { width: 100%; } }
+
+/* preguntas frecuentes: seis respuestas en grilla, el título arriba a todo el ancho */
+@media (min-width: 640px) {
+  #faq .wrap.grid > .split-text { grid-column: 1 / -1; max-width: 62ch; }
+  #faq .wrap.grid > .faq { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--s-6); }
+  #faq .faq > .faq__item { padding: var(--s-4) 0; border-top: 1px solid var(--line); border-bottom: 0; align-content: start; }
+  #faq .faq > .faq__item:first-child { padding-top: var(--s-4); }
+  #faq .faq :is(.faq__item > h3) { font-size: var(--t-body); font-weight: 600; line-height: 1.35; }
+  #faq .faq__item > p { font-size: 15px; line-height: 1.55; }
+}
+@media (min-width: 1024px) { #faq .wrap.grid > .faq { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { #faq { --hm: 2; } }
+
+/* ---------------------------------------------------------------- alianzas (1): los mejores del mercado */
+.best { margin-top: var(--s-7); align-items: start; }
+.best__lead { display: grid; gap: var(--s-4); justify-items: start; }
+.best__logo { width: auto; height: clamp(40px, 3vw + 12px, 60px); }
+.best__text { color: var(--ink); font-size: var(--t-lead); line-height: 1.5; max-width: 44ch; }
+
+/* ---------------------------------------------------------------- alianzas (2): empresas aliadas, logos grandes */
+.allies-wall { margin-top: var(--s-7); }
+.allies-wall__item { display: grid; gap: var(--s-3); color: inherit; text-decoration: none; }
+.allies-wall__plate { display: flex; align-items: center; justify-content: center; height: clamp(180px, 16vw, 260px); padding: 32px; border-radius: var(--r-lg); background: var(--plate); border: 1px solid var(--line); transition: border-color var(--dur) var(--ease); }
+.allies-wall__plate--dark { background: var(--plate-dark); }
+.allies-wall__plate img { width: auto; height: auto; max-width: 72%; max-height: 120px; object-fit: contain; }
+.allies-wall__name { font: 500 var(--t-body)/1.3 var(--font-text); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { a.allies-wall__item:hover .allies-wall__plate { border-color: var(--line-strong); } }
+a.allies-wall__item:active .allies-wall__plate { border-color: var(--line-strong); }
+@media (max-width: 639px) { .allies-wall__plate { height: 132px; padding: 20px; } .allies-wall__plate img { max-height: 64px; } }
+
+/* UTN destacada sobre fondo oscuro; cuatro aliadas, Streambe primera */
+.best__logo--utn { height: clamp(36px, 2.4vw + 12px, 52px); filter: brightness(0) invert(1); }
+#aliadas .wrap > .allies-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#aliadas .wrap > .allies-wall > .allies-wall__item { grid-column: auto / span 1; }
+@media (max-width: 1023px) {
+  #aliadas .wrap > .allies-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) { .allies-wall__plate { height: clamp(180px, 15vw, 240px); padding: 28px; } }
+
+/* casos: los dos industriales anchos arriba */
+#casos .card--wide .panel { --p-h: 260px; }
+#casos .card--wide .frame__img { object-position: center top; }
+@media (min-width: 640px) and (max-width: 1023px) { #casos .grid > .card--wide { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { #casos { --h: 2; } }
+/* alianzas: foto en la UTN en lugar de los datos */
+.best__photo { overflow: clip; border-radius: var(--r-lg); aspect-ratio: 900 / 1202; width: 100%; height: auto; }
+.best__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+@media (min-width: 1024px) { .best { align-items: start; } }
+@media (max-width: 1023px) { .best__photo { grid-column: 1 / -1; margin-top: var(--s-6); height: auto; width: 100%; justify-self: stretch; } }
+#alianzas .best { margin-top: 0; }
+#alianzas .best__head { margin-bottom: var(--s-4); }
+@media (min-width: 1280px) { #casos .card--wide .panel { --p-h: 380px; } #casos .panel { --p-h: 280px; } }
+/* debajo de 1280 solo los dos casos industriales llevan tarjeta; los otros tres pasan a la lista */
+@media (min-width: 1280px) { .case-links__alt { display: none; } }
+@media (max-width: 1279px) { #casos .grid > .card:not(.card--wide) { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #casos { --h: 1; } }
+/* hero, escritorio: los dos botones a la derecha, en fila, alineados con el pie de la bajada */
+@media (min-width: 1024px) {
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head .hero__cta { grid-column: 8 / -1; grid-row: 2; align-self: end; justify-content: flex-end; flex-wrap: nowrap; margin-top: 0; }
+}
+@media (min-width: 1280px) {
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head .hero__cta { grid-column: 9 / -1; gap: var(--s-4); }
+}
+/* nav de 1024 a 1279: sin lugar para siete enlaces, el selector y el botón; "Preguntas" cede (sigue en el pie) */
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__item--wide { display: none; } }
+/* hero: los botones arrancan pegados al final de la bajada, como parte del mismo bloque */
+@media (min-width: 1024px) {
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head .hero__lead { grid-column: 1 / span 7; }
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head .hero__cta { grid-column: 8 / -1; justify-content: flex-start; }
+}
+/* hero: los botones debajo de la bajada, alineados con el texto, como un solo bloque */
+@media (min-width: 1024px) {
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head { grid-template-rows: auto auto auto; }
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head .hero__lead { grid-column: 1 / span 8; }
+  section.hero.hero--product:has(.hero__stage > picture) .hero__head .hero__cta { grid-column: 1 / span 8; grid-row: 3; justify-content: flex-start; margin-top: var(--s-1); gap: var(--s-4); }
+}
+#soluciones .panel img[src*="planta-tablet"] { object-position: right bottom; }
+
+/* contacto: la oficina en el mapa */
+.office-map { margin-top: var(--s-5); height: 220px; border-radius: var(--r-lg); overflow: clip; border: 1px solid var(--line); background: var(--surface, #eef0f3); }
+.office-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 639px) { .office-map { height: 200px; margin-top: var(--s-4); } }
+@media (max-width: 639px) {
+  #contact { --hm: 2; }   /* con el mapa, el contacto ocupa dos pantallas y no asoma el pie */
+  /* celular: el h1 bien por encima de la bajada (antes 24px contra 17px) */
+  .hero--product h1 { font-size: clamp(21px, 5.95vw, 23.5px); line-height: 1.08; letter-spacing: -0.03em; }   /* dos líneas como máximo, con margen para la barra de desplazamiento */
+  .hero--product .hero__lead { font-size: 16px; line-height: 1.5; }
+}
+@media (max-width: 639px) and (max-height: 780px) { .hero--product .hero__stage:has(> picture.factory__poster) { min-height: 240px; margin-top: var(--s-4); } }
+
+/* gate: los logos llenan su placa (la imagen ocupa la placa, el logo queda contenido con aire) */
+.allies-wall__plate { padding: 0; }
+.allies-wall__plate img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; padding: 32px 40px; box-sizing: border-box; }
+@media (min-width: 1024px) { .allies-wall__plate { height: clamp(220px, 19vw, 280px); } }
+@media (max-width: 639px) { .allies-wall__plate img { padding: 20px 24px; } }
+/* gate: en el celular estas secciones miden lo que su contenido, sin hueco al pie */
+@media (max-width: 639px) { #casos, #faq, #contact { --hm: 1; } }
+@media (max-width: 639px) {
+  .office-map { height: 404px; }                         /* el mapa completa la segunda pantalla del contacto */
+  #faq .faq > .faq__item { padding-block: calc(var(--s-4) + 4px); }
+}
+@media (max-width: 639px) { #casos .card--wide .panel { --p-h: 353px; } }   /* las dos capturas industriales más grandes completan la sección */
+@media (min-width: 1280px) { #clientes .client__plate { height: 80px; } }   /* las tres filas de logos entran sobre el margen inferior */
+/* alianzas: las dos columnas sobre el par de líneas de la página (6 + 6); la foto 4:5, recortada desde arriba para no perder los pies */
+@media (min-width: 1024px) {
+  .best__photo { aspect-ratio: 4 / 5; max-height: calc(100svh - 192px); }
+  .best__photo img { object-position: center bottom; }
+  .best__lead .best__text { max-width: 44ch; }
+}
+
+/* alianzas: la columna del texto sin clase de tarjeta */
+.best__lead { grid-column: 1 / span 6; }
+@media (max-width: 1023px) { .best__lead { grid-column: 1 / -1; } }
+@media (max-width: 639px) { html[lang="en"] #faq { --hm: 2; } }   /* inglés: las respuestas son más cortas y el contacto asomaba 8px */
+/* Wade (iris-opens): el anillo del kit cambia width/height en cada cuadro del scroll y Chrome lo cuenta
+   como salto de layout (CLS 0,19 en escritorio). El mismo trazo de 1px se pinta en la capa que ya
+   anima la máscara, así el círculo se ve igual y no mueve el layout. */
+.mo-io__stage > .mo-io__ring { display: none; }
+.mo-io__stage > .mo-io__cover {
+  background:
+    radial-gradient(circle at var(--mo-cx) var(--mo-cy), transparent calc(var(--mo-r) - 0.5px), var(--accent) calc(var(--mo-r) - 0.5px), var(--accent) calc(var(--mo-r) + 0.75px), transparent calc(var(--mo-r) + 1.25px)),
+    var(--mo-from, var(--p-bg, var(--bg)));
+}
+.contact-link, .contact-link + *, #contact li { min-width: 0; overflow-wrap: anywhere; }   /* un mail o una dirección larga sin espacios corta línea en vez de desbordar */
